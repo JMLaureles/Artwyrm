@@ -96,7 +96,7 @@
                               <Insets bottom="20.0" />
                            </VBox.margin>
                         </Button>
-                        <Text fill="#727171" strokeType="OUTSIDE" strokeWidth="0.0" text="By joining Artwyrm, I confirm that I have read and agree to the DeviantArt Terms of Service, Privacy Policy, and to receive emails and updates." wrappingWidth="370.6470947265625">
+                        <Text fill="#727171" strokeType="OUTSIDE" strokeWidth="0.0" text="By joining Artwyrm, I confirm that I have read and agree to the Artwyrm Terms of Service, Privacy Policy, and to receive emails and updates." wrappingWidth="370.6470947265625">
                            <font>
                               <Font size="10.0" />
                            </font>

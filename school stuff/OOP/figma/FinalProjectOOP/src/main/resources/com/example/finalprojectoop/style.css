@@ -53,3 +53,50 @@
 
 .signup-button {
 }
+
+/* TAB PANE BACKGROUND BAR */
+.tab-pane > .tab-header-area {
+    -fx-background-color: #262B36;
+}
+
+/* UNSELECTED TABS */
+.tab-pane .tab {
+    -fx-background-color: #262B36;
+}
+
+/* SELECTED TAB */
+.tab-pane .tab:selected {
+    -fx-background-color: #262B36;
+}
+
+/* TAB TEXT */
+.tab-pane .tab-label {
+    -fx-text-fill: white;
+}
+
+/* SELECTED TAB TEXT */
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #0C99F4;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: #262B36;
+}
+
+.tab-pane .tab {
+    -fx-padding: 8 30 10 60;  /* top, right, bottom, left */
+}
+/* Remove blue focus border on selected tab */
+.tab-pane .tab:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-insets: 0;   /* remove focus inset if needed */
+}
+.tab-pane {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+
+
+
