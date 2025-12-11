@@ -1,0 +1,308 @@
+package com.example.finalprojectoop;
+import javafx.animation.*;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import javafx.util.Duration;
+import javafx.scene.Node;
+import javafx.scene.input.ScrollEvent;
+import javafx.scene.layout.Region;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+
+public class HelloController {
+    @FXML
+    private StackPane stack;
+
+    @FXML
+    private Rectangle rect;
+    @FXML private ImageView logo;
+    @FXML private HBox menuBox;
+    @FXML private VBox menuContent;
+    @FXML
+    private Button signupButton;
+    @FXML private Button signinButton2;
+    @FXML private Button loginButton;
+    @FXML private Button loginButton2;
+    @FXML private Button searchButton;
+
+    ExitWindow exitWindow = new ExitWindow();
+
+    private boolean inside = false;
+
+
+    @FXML
+    public void initialize() {
+        signupButton.setOnAction(e -> openSignupPage());
+        signinButton2.setOnAction(e -> openSignupPage());
+        loginButton.setOnAction(e -> openLoginPage());
+        loginButton2.setOnAction(e -> openLoginPage());
+
+        signupButton.setOnMouseEntered(e -> signupButton.setStyle("-fx-text-fill: #009DFF;"));
+        signupButton.setOnMouseExited(e -> signupButton.setStyle("-fx-text-fill: white;"));
+        signinButton2.setOnMouseEntered(e -> signinButton2.setStyle("-fx-text-fill: #009DFF;"));
+        signinButton2.setOnMouseExited(e -> signinButton2.setStyle("-fx-text-fill: white;"));
+        loginButton.setOnMouseEntered(e -> loginButton.setStyle("-fx-text-fill: #009DFF;"));
+        loginButton.setOnMouseExited(e -> loginButton.setStyle("-fx-text-fill: white;"));
+        loginButton2.setOnMouseEntered(e -> loginButton2.setStyle("-fx-text-fill: #009DFF;"));
+        loginButton2.setOnMouseExited(e -> loginButton2.setStyle("-fx-text-fill: white;"));
+        searchButton.setOnMouseEntered(e -> searchButton.setStyle("-fx-text-fill: #009DFF; -fx-background-color: #111318; -fx-background-radius: 20"));
+        searchButton.setOnMouseExited(e -> searchButton.setStyle("-fx-text-fill: white; -fx-background-color: #111318; -fx-background-radius: 20"));
+
+        rect.setManaged(false); // IMPORTANT: rectangle no longer affects layout
+
+        stack.widthProperty().addListener((obs, oldV, newV) ->
+                rect.setWidth(newV.doubleValue()));
+
+        stack.heightProperty().addListener((obs, oldV, newV) ->
+                rect.setHeight(newV.doubleValue()));
+
+
+        // collect nodes that have id "snap"
+        collectSnapNodes();
+
+        // compute their target vvalues once layout is ready
+        contentVBox.heightProperty().addListener((obs, oldV, newV) -> computeTargets());
+        mainScroll.viewportBoundsProperty().addListener((obs, oldV, newV) -> computeTargets());
+
+        // do an initial compute (in case layout already measured)
+        computeTargets();
+
+        // filter scroll events
+        mainScroll.addEventFilter(ScrollEvent.SCROLL, this::onScrollFiltered);
+
+        // logo hover
+        logo.setOnMouseEntered(e -> showMenu());
+        logo.setOnMouseExited(e -> hideMenuIfNeeded());
+
+        // menu hover -> use the VBox, not the HBox
+        menuContent.setOnMouseEntered(e -> inside = true);
+        menuContent.setOnMouseExited(e -> hideMenuIfNeeded());
+
+        // Make sure the stack pane can receive key events
+        exitWindow.exitWindow(stack);
+    }
+    private void openSignupPage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("signup_page.fxml"));
+            VBox signupRoot = loader.load();
+
+            Stage stage = (Stage) signupButton.getScene().getWindow();
+
+            // IMPORTANT: Keep the current stage size
+            Scene scene = new Scene(signupRoot, stage.getWidth(), stage.getHeight());
+
+            stage.setScene(scene);
+
+            // Reapply maximize layout
+            stage.setMaximized(true);
+
+            stage.show();
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+    private void openLoginPage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("login_page.fxml"));
+            VBox loginRoot = loader.load();
+
+            Stage stage = (Stage) signupButton.getScene().getWindow();
+
+            // IMPORTANT: Keep the current stage size
+            Scene scene = new Scene(loginRoot, stage.getWidth(), stage.getHeight());
+
+            stage.setScene(scene);
+
+            // Reapply maximize layout
+            stage.setMaximized(true);
+
+            stage.show();
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+
+    private void showMenu() {
+        inside = true;
+        menuBox.setVisible(true);
+
+        FadeTransition ft = new FadeTransition(Duration.millis(150), menuBox);
+        ft.setToValue(1);
+        ft.play();
+    }
+
+    private void hideMenuIfNeeded() {
+        inside = false;
+
+        // small delay prevents flicker
+        PauseTransition delay = new PauseTransition(Duration.millis(120));
+        delay.setOnFinished(ev -> {
+            if (!inside) {
+                FadeTransition ft = new FadeTransition(Duration.millis(150), menuBox);
+                ft.setToValue(0);
+                ft.setOnFinished(f -> menuBox.setVisible(false));
+                ft.play();
+            }
+        });
+        delay.play();
+    }
+
+    private void collectSnapNodes() {
+        // Clear in case of re-init
+        snapNodes.clear();
+
+        // Walk direct children (and grandchildren) to find nodes with id "snap"
+        // This assumes you used id="snap" as in your FXML. If you used fx:id, change to check getId()==null check etc.
+        for (Node child : contentVBox.getChildren()) {
+            findSnapRecursively(child);
+        }
+
+        // Sort by vertical position to ensure order top-to-bottom
+        snapNodes.sort(Comparator.comparingDouble(this::getNodeYInContent));
+    }
+
+    private void findSnapRecursively(Node node) {
+        if ("snap".equals(node.getId())) {
+            snapNodes.add(node);
+        }
+        if (node instanceof Region) {
+            Region r = (Region) node;
+            if (r.getChildrenUnmodifiable() != null) {
+                for (Node child : r.getChildrenUnmodifiable()) {
+                    findSnapRecursively(child);
+                }
+            }
+        } else if (node instanceof VBox) { // additional safety
+            for (Node child : ((VBox) node).getChildren()) findSnapRecursively(child);
+        } else {
+            // some nodes (StackPane/HBox/AnchorPane) might be Region too; above covers Region's children
+        }
+    }
+
+    private void computeTargets() {
+        snapVValues.clear();
+        double contentHeight = contentVBox.getHeight();
+        double viewportH = mainScroll.getViewportBounds().getHeight();
+
+        if (contentHeight <= 0 || viewportH <= 0 || snapNodes.isEmpty()) return;
+
+        for (Node n : snapNodes) {
+            double nodeY = getNodeYInContent(n);
+            // compute vvalue that will position nodeY at top of viewport:
+            // v = nodeY / (contentHeight - viewportH)
+            double denom = Math.max(1.0, contentHeight - viewportH);
+            double v = nodeY / denom;
+            v = clamp(v, 0.0, 1.0);
+            snapVValues.add(v);
+        }
+    }
+
+    // Helper: get Y offset of node relative to contentVBox top
+    private double getNodeYInContent(Node node) {
+        double y = node.getLayoutY();
+        Node parent = node.getParent();
+        while (parent != null && parent != contentVBox) {
+            y += parent.getLayoutY();
+            parent = parent.getParent();
+        }
+        return y;
+    }
+
+    private void onScrollFiltered(ScrollEvent event) {
+        // ignore small noise (touchpad micro-movements)
+        if (Math.abs(event.getDeltaY()) < SCROLL_THRESHOLD) {
+            return;   // DO NOT consume
+        }
+
+
+        if (animating) {
+            event.consume();
+            return;
+        }
+
+        if (snapVValues.isEmpty()) {
+            // nothing to snap to
+            return;
+        }
+
+        double delta = event.getDeltaY(); // positive = scroll up, negative = scroll down (typical)
+        int currentIndex = nearestIndexTo(mainScroll.getVvalue());
+        int targetIndex = currentIndex;
+
+        if (delta < 0) {
+            // scrolling down -> go to next
+            targetIndex = Math.min(snapVValues.size() - 1, currentIndex + 1);
+        } else {
+            // scrolling up -> previous
+            targetIndex = Math.max(0, currentIndex - 1);
+        }
+
+        // if already at target, don't animate; let event pass
+        // Only consume if animation was triggered
+// otherwise let ScrollPane process the event normally
+        if (targetIndex != currentIndex) {
+            double targetV = snapVValues.get(targetIndex);
+            animateTo(targetV);
+            event.consume();
+        }
+
+    }
+
+    private int nearestIndexTo(double v) {
+        int nearest = 0;
+        double bestDist = Double.MAX_VALUE;
+        for (int i = 0; i < snapVValues.size(); i++) {
+            double d = Math.abs(snapVValues.get(i) - v);
+            if (d < bestDist) {
+                bestDist = d;
+                nearest = i;
+            }
+        }
+        return nearest;
+    }
+
+    private void animateTo(double targetV) {
+        animating = true;
+        KeyValue kv = new KeyValue(mainScroll.vvalueProperty(), targetV, Interpolator.EASE_BOTH);
+        KeyFrame kf = new KeyFrame(ANIM_DURATION, kv);
+        Timeline tl = new Timeline(kf);
+        tl.setOnFinished(e -> animating = false);
+        tl.play();
+    }
+
+    private static double clamp(double x, double a, double b) {
+        return Math.max(a, Math.min(b, x));
+    }
+    @FXML private ScrollPane mainScroll;    // fx:id in FXML
+    @FXML private VBox contentVBox;         // fx:id in FXML
+
+    // Config
+    private final Duration ANIM_DURATION = Duration.millis(450);
+    private final double SCROLL_THRESHOLD = 5.0; // ignore very small deltas (touchpad noise)
+
+    private final List<Node> snapNodes = new ArrayList<>();
+    private final List<Double> snapVValues = new ArrayList<>();
+    private boolean animating = false;
+
+
+
+}

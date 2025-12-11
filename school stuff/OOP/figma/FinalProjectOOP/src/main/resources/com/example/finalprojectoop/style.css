@@ -1,0 +1,55 @@
+.vbox1 {
+    -fx-background-image: url("card_after_training.png");
+    -fx-background-size: cover;      /* or contain / 100% 100% */
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+}
+.text-field {
+
+
+    -fx-padding: 5 35 5 10; /* leave space on right for button */
+}
+
+.button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+/* Make ScrollPane background transparent */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Hide the scrollbar track */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+/* Hide the increment/decrement arrows */
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Make the thumb (the draggable part) semi-transparent */
+.scroll-bar .thumb {
+    -fx-background-color: rgba(255,255,255,0); /* adjust opacity here */
+    -fx-background-insets: 0;
+}
+/* Target the arrow button of DatePicker */
+.date-picker .arrow-button {
+    -fx-background-color: #009DFF; /* change background color */
+    -fx-opacity: 40;
+}
+
+/* Optional: change the arrow color itself */
+.date-picker .arrow-button .arrow {
+    -fx-background-color: white; /* arrow background */
+
+    -fx-fill: white; /* arrow color */
+}
+
+.signup-button {
+}

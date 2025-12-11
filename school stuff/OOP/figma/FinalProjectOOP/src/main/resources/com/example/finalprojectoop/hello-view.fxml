@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.GaussianBlur?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="853.0" style="-fx-background-color: #111318;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.HelloController">
+   <children>
+      <StackPane alignment="TOP_LEFT" prefHeight="3376.0" prefWidth="619.0" VBox.vgrow="ALWAYS">
+         <children>
+            <ScrollPane fx:id="mainScroll" fitToWidth="true" hmax="0.0" prefHeight="3376.0" prefWidth="654.0" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox fx:id="contentVBox" alignment="CENTER" style="-fx-background-color: #111318;">
+                     <children>
+                        <StackPane id="snap" prefHeight="800.0">
+                           <children>
+                              <AnchorPane opacity="0.75" prefWidth="853.0" styleClass="vbox1">
+                                 <effect>
+                                    <GaussianBlur />
+                                 </effect>
+                              </AnchorPane>
+                              <VBox alignment="TOP_CENTER">
+                                 <children>
+                                    <AnchorPane style="-fx-background-color: #111318;">
+      
+                                                   <VBox.margin>
+                                          <Insets top="30.0" />
+                                       </VBox.margin>
+                                       <children>
+                                          <ImageView fx:id="logo" fitHeight="47.0" fitWidth="80.0" layoutX="76.0" layoutY="4.0" AnchorPane.leftAnchor="20.0">
+                                             <image>
+                                                <Image url="@artwyrm_logo4.png" />
+                                             </image>
+                                          </ImageView>
+                                          <ButtonBar layoutY="12.0" AnchorPane.rightAnchor="20.0">
+                                            <buttons>
+                                                <Button fx:id="signupButton" mnemonicParsing="false" text="Sign up" textAlignment="RIGHT" textFill="WHITE" />
+                                              <Button fx:id="loginButton" mnemonicParsing="false" text="Login" textAlignment="RIGHT" textFill="WHITE" />
+                                            </buttons>
+                                          </ButtonBar>
+                                       </children>
+                                    </AnchorPane>
+                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                                       <children>
+                                          <TextField fx:id="searchField" maxWidth="-Infinity" prefHeight="52.0" prefWidth="651.0" promptText="Pixel Art, 3D assests, Sprites" style="-fx-background-color: #111318; -fx-background-radius: 20; -fx-text-fill: #ffffff;">
+                                             <font>
+                                                <Font name="System Italic" size="14.0" />
+                                             </font>
+                                          </TextField>
+                                          <Button fx:id="searchButton" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="45.0" prefWidth="51.0" style="-fx-background-color: #111318; -fx-background-radius: 20;" text="🔍" textAlignment="RIGHT" textFill="WHITE">
+                                             <font>
+                                                <Font size="21.0" />
+                                             </font>
+                                          </Button>
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets top="100.0" />
+                                       </VBox.margin>
+                                    </HBox>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome to Artwyrm!" textAlignment="CENTER" wrappingWidth="716.4802856445312">
+                                       <font>
+                                          <Font name="Berlin Sans FB" size="64.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Where Your Art Takes Flight" textAlignment="CENTER">
+                                       <font>
+                                          <Font name="System Italic" size="19.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </StackPane>
+                        <VBox id="snap" prefHeight="514.0">
+                           <children>
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <ImageView fitHeight="286.0" fitWidth="448.0">
+                                       <image>
+                                          <Image url="@img1_home.png" />
+                                       </image>
+                                    </ImageView>
+                                    <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                       <children>
+                                          <Text fill="#0c99f4" strokeType="OUTSIDE" strokeWidth="0.0" text="A Marketplace Build for Artists">
+                                             <font>
+                                                <Font name="System Bold Italic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Sell your pixel art, sprites, 3D models, illustrations, digital downloads, and even physical artworks—all in one platform designed specifically for creators." wrappingWidth="387.57098388671875">
+                                             <font>
+                                                <Font name="System Italic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                                 <children>
+                                    <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                                       <children>
+                                          <Text fill="#0c99f4" strokeType="OUTSIDE" strokeWidth="0.0" text="Made for Game Developers &amp; Art Lovers">
+                                             <font>
+                                                <Font name="System Bold Italic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Our marketplace brings together artists and buyers looking for high-quality assets, original artworks, and unique designs. Whether you're selling game-ready assets or showcasing fine art, we give your work the spotlight it deserves." textAlignment="RIGHT" wrappingWidth="387.57098388671875">
+                                             <font>
+                                                <Font name="System Italic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                       </children>
+                                    </VBox>
+                                    <ImageView fitHeight="286.0" fitWidth="448.0">
+                                       <image>
+                                          <Image url="@img2_home.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="300.0" />
+                           </VBox.margin>
+                        </VBox>
+                        <HBox id="snap" alignment="CENTER" prefHeight="600.0">
+                           <VBox.margin>
+                              <Insets top="300.0" />
+                           </VBox.margin>
+                           <children>
+                              <VBox alignment="TOP_CENTER" prefHeight="521.0" prefWidth="451.0" spacing="30.0">
+                                 <children>
+                                    <ImageView fitHeight="243.0" fitWidth="381.0">
+                                       <image>
+                                          <Image url="@img3_home.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="For Buyers" textAlignment="CENTER">
+                                       <font>
+                                          <Font name="System Italic" size="12.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fill="#0c99f4" strokeType="OUTSIDE" strokeWidth="0.0" text="Find the Perfect Asset for Your Project">
+                                       <font>
+                                          <Font name="System Bold Italic" size="12.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Whether you're building a game, decorating a space, or looking for a unique piece, browse thousands of high-quality art assets from creators around the world." textAlignment="CENTER" wrappingWidth="387.57098388671875">
+                                       <font>
+                                          <Font name="System Italic" size="12.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                              </VBox>
+                              <VBox alignment="TOP_CENTER" prefHeight="600.0" prefWidth="451.0" spacing="30.0">
+                                 <children>
+                                    <ImageView fitHeight="243.0" fitWidth="381.0">
+                                       <image>
+                                          <Image url="@img4_home.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="For Sellers" textAlignment="CENTER">
+                                       <font>
+                                          <Font name="System Italic" size="12.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fill="#0c99f4" strokeType="OUTSIDE" strokeWidth="0.0" text="Turn Your Creativity Into Income">
+                                       <font>
+                                          <Font name="System Bold Italic" size="12.0" />
+                                       </font>
+                                    </Text>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Showcase your portfolio, connect with buyers, and sell your work without complicated setup. You keep control of your pricing, licensing terms, and how your art is presented." textAlignment="CENTER" wrappingWidth="387.57098388671875">
+                                       <font>
+                                          <Font name="System Italic" size="12.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox id="snap" alignment="CENTER" prefHeight="200.0">
+                           <children>
+                              <Text fill="#0c99f4" strokeType="OUTSIDE" strokeWidth="0.0" text="Start Creating. Start Selling. Join Our Community Today. ">
+                                 <font>
+                                    <Font name="System Bold Italic" size="19.0" />
+                                 </font>
+                              </Text>
+                              <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Open your free artist shop in minutes and reach buyers worldwide.">
+                                 <font>
+                                    <Font name="System Italic" size="16.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="100.0" />
+                                 </VBox.margin>
+                              </Text>
+                              <StackPane fx:id="stack" prefHeight="341.0" prefWidth="851.0">
+                                 <children>
+                                    <Rectangle fx:id="rect" arcHeight="10.0" arcWidth="5.0" height="415.0" stroke="BLACK" strokeType="INSIDE" width="845.0" StackPane.alignment="TOP_CENTER">
+                                       <fill>
+                                          <LinearGradient endX="0.2907801418439716" endY="0.05437352245862881" startX="0.2978723404255319" startY="1.0">
+                                             <stops>
+                                                <Stop>
+                                                   <color>
+                                                      <Color red="0.06666667014360428" green="0.07450980693101883" blue="0.0941176488995552" />
+                                                   </color>
+                                                </Stop>
+                                                <Stop offset="1.0">
+                                                   <color>
+                                                      <Color red="0.14901961386203766" green="0.16862745583057404" blue="0.21176470816135406" />
+                                                   </color>
+                                                </Stop>
+                                             </stops>
+                                          </LinearGradient>
+                                       </fill>
+                                    </Rectangle>
+                                    <HBox alignment="CENTER" prefHeight="420.0" prefWidth="851.0">
+                                       <children>
+                                          <VBox alignment="CENTER" prefHeight="347.0" prefWidth="495.0" spacing="50.0">
+                                             <children>
+                                                <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="About Us" textAlignment="CENTER">
+                                                   <font>
+                                                      <Font name="System Bold" size="18.0" />
+                                                   </font>
+                                                </Text>
+                                                <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Contact Us" textAlignment="CENTER">
+                                                   <font>
+                                                      <Font name="System Bold" size="18.0" />
+                                                   </font>
+                                                </Text>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER" prefHeight="415.0" prefWidth="373.0">
+                                             <children>
+                                                <ImageView fitHeight="162.0" fitWidth="279.0">
+                                                   <image>
+                                                      <Image url="@artwyrm_logo3.png" />
+                                                   </image>
+                                                </ImageView>
+                                                <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                                   <children>
+                                                      <ImageView>
+                                                         <image>
+                                                            <Image url="@Discord.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                      <ImageView>
+                                                         <image>
+                                                            <Image url="@Instagram.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                      <ImageView>
+                                                         <image>
+                                                            <Image url="@Facebook.png" />
+                                                         </image>
+                                                      </ImageView>
+                                                   </children>
+                                                </HBox>
+                                                <ImageView fitHeight="14.0" fitWidth="199.0" VBox.vgrow="ALWAYS">
+                                                   <image>
+                                                      <Image url="@footercopyright.png" />
+                                                   </image>
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </ImageView>
+                                             </children>
+                                          </VBox>
+                                          <VBox alignment="CENTER" prefHeight="347.0" prefWidth="495.0" spacing="50.0">
+                                             <children>
+                                                <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Terms of Service" textAlignment="CENTER">
+                                                   <font>
+                                                      <Font name="System Bold" size="18.0" />
+                                                   </font>
+                                                </Text>
+                                                <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Privacy Policy" textAlignment="CENTER">
+                                                   <font>
+                                                      <Font name="System Bold" size="18.0" />
+                                                   </font>
+                                                </Text>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </StackPane>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="300.0" />
+                           </VBox.margin>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+            <HBox fx:id="menuBox" opacity="0.0" prefHeight="100.0" visible="false">
+               <children>
+                  <VBox fx:id="menuContent" nodeOrientation="LEFT_TO_RIGHT" prefWidth="153.0" spacing="20.0" style="-fx-background-color: #111318;">
+                     <children>
+                        <ImageView fitHeight="48.0" fitWidth="83.0">
+                           <image>
+                              <Image url="@artwyrm_logo4.png" />
+                           </image>
+                        </ImageView>
+                        <Button fx:id="signinButton2" mnemonicParsing="false" text="Sign up" textFill="WHITE" />
+                        <Button fx:id="loginButton2" mnemonicParsing="false" text="Login" textFill="WHITE" />
+                     </children>
+                     <padding>
+                        <Insets left="20.0" top="33.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </StackPane>
+
+   </children>
+
+</VBox>
