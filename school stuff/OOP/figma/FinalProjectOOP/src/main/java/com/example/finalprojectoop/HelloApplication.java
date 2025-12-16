@@ -18,8 +18,8 @@ public class HelloApplication extends Application {
 
         stage.setScene(scene);
         stage.setMaximized(true);
-        //stage.initStyle(StageStyle.TRANSPARENT);
-        //scene.setFill(Color.TRANSPARENT);
+        stage.initStyle(StageStyle.TRANSPARENT);
+        scene.setFill(Color.TRANSPARENT);
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.setMinWidth(720);
         stage.setMaxWidth(1920);

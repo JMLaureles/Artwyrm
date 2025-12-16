@@ -54,6 +54,9 @@ public class UserPageController {
     private final List<ImageView> slideshowImages = new ArrayList<>();
     private int currentSlide = 0;
 
+    @FXML
+    private VBox pricingLayout; // Add this in your Pricing tab to contain cards
+
     public void initialize() {
 
 
@@ -177,9 +180,36 @@ public class UserPageController {
                 rect.setHeight(newV.doubleValue()));
 
 
+        //loadPricingFromDatabase();
+
 
 
     }
+    /*public void loadPricingFromDatabase() {
+        List<PricingItem> items = database.getPricingItems();
+
+        for (PricingItem item : items) {
+
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/pricing-card.fxml"));
+                HBox card = loader.load();
+
+                PricingCardController controller = loader.getController();
+                controller.setData(
+                        item.getPrice(),
+                        item.getTitle(),
+                        item.getDescription(),
+                        item.getImageUrl()
+                );
+
+                pricingLayout.getChildren().add(card);
+            }
+            catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }*/
+
 
     public void addImageFromDB(Image img) {
         ImageView iv = new ImageView(img);
