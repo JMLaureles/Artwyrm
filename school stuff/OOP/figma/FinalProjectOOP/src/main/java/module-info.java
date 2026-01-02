@@ -8,7 +8,13 @@ module com.example.finalprojectoop {
     requires org.kordamp.bootstrapfx.core;
     requires java.desktop;
     requires javafx.graphics;
+    requires java.sql;          // 🔴 THIS LINE FIXES IT
+    requires mysql.connector.j;
+    requires jbcrypt; // 🔴 REQUIRED for MySQL Connector 9+
+
 
     opens com.example.finalprojectoop to javafx.fxml;
     exports com.example.finalprojectoop;
+    exports com.example.finalprojectoop.dao;
+    opens com.example.finalprojectoop.dao to javafx.fxml;
 }

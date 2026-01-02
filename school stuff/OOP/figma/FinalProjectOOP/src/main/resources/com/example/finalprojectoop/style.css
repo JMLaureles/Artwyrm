@@ -1,5 +1,5 @@
 .vbox1 {
-    -fx-background-image: url("card_after_training.png");
+    -fx-background-image: url("images/card_after_training.png");
     -fx-background-size: cover;      /* or contain / 100% 100% */
     -fx-background-repeat: no-repeat;
     -fx-background-position: center;
@@ -96,6 +96,15 @@
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
 }
+
+.hover-blue {
+    -fx-text-fill: white;
+}
+
+.hover-blue:hover {
+    -fx-text-fill: #009DFF;
+}
+
 
 
 

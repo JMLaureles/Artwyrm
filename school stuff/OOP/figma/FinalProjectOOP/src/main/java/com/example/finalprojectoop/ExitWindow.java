@@ -6,20 +6,20 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class ExitWindow {
-    public void exitWindow(StackPane stack) {
-        stack.sceneProperty().addListener((obs, oldScene, newScene) -> {
+    public void exitWindow(StackPane exitStack) {
+        exitStack.sceneProperty().addListener((obs, oldScene, newScene) -> {
             if (newScene != null) {
                 newScene.setOnKeyPressed(event -> {
                     if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
-                        showExitDialog(stack);
+                        showExitDialog(exitStack);
                     }
                 });
             }
         });
     }
-    private void showExitDialog(StackPane stack) {
+    private void showExitDialog(StackPane exitStack) {
         Stage dialog = new Stage();
-        dialog.initOwner(stack.getScene().getWindow());
+        dialog.initOwner(exitStack.getScene().getWindow());
         dialog.initModality(javafx.stage.Modality.WINDOW_MODAL);
         dialog.setTitle("Confirm Exit");
 
@@ -36,7 +36,7 @@ public class ExitWindow {
         javafx.scene.control.Button no = new javafx.scene.control.Button("No");
 
         yes.setOnAction(e -> {
-            ((Stage) stack.getScene().getWindow()).close(); // close main window
+            ((Stage) exitStack.getScene().getWindow()).close(); // close main window
             dialog.close();
         });
         no.setOnAction(e -> dialog.close());

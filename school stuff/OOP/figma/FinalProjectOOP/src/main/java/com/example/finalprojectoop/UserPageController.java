@@ -14,12 +14,15 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
+import javafx.scene.layout.StackPane;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class UserPageController {
-
+    @FXML
+    private StackPane exitStack;
+    ExitWindow exitWindow = new ExitWindow();
     @FXML
     ImageView banner;
     @FXML
@@ -181,7 +184,7 @@ public class UserPageController {
 
 
         //loadPricingFromDatabase();
-
+        exitWindow.exitWindow(exitStack);
 
 
     }

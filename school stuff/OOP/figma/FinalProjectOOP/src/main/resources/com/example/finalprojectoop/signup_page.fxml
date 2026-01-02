@@ -1,35 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="909.0" prefWidth="1448.0" style="-fx-background-color: #111318;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.SignUpController">
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="909.0" prefWidth="1448.0" style="-fx-background-color: #111318;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.SignUpController">
    <children>
-      <StackPane fx:id="stack">
+      <StackPane fx:id="exitStack">
          <children>
-            <HBox alignment="CENTER" prefHeight="921.0" prefWidth="1448.0">
+            <HBox alignment="CENTER" prefWidth="1448.0">
                <children>
                   <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="455.0" prefWidth="378.0" HBox.hgrow="ALWAYS">
                      <children>
                         <ImageView fx:id="homeButton" fitHeight="116.0" fitWidth="200.0" layoutX="178.0" pickOnBounds="true" AnchorPane.leftAnchor="178.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <image>
-                              <Image url="@artwyrm_logo3.png" />
+                              <Image url="@images/artwyrm_logo3.png" />
                            </image>
                         </ImageView>
                      </children>
                   </AnchorPane>
-                  <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="539.0" prefWidth="450.0" style="-fx-background-color: white;" HBox.hgrow="NEVER">
+                  <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="450.0" style="-fx-background-color: white;" HBox.hgrow="ALWAYS">
                      <HBox.margin>
                         <Insets bottom="50.0" top="50.0" />
                      </HBox.margin>
@@ -50,11 +42,19 @@
                               <Font name="System Bold" size="12.0" />
                            </font>
                         </Text>
-                        <TextField style="-fx-background-color: white; -fx-border-color: black; -fx-border-width: 0.1;">
+                        <TextField fx:id="emailField" style="-fx-background-color: white; -fx-border-color: black; -fx-border-width: 0.1;">
                            <VBox.margin>
-                              <Insets bottom="40.0" />
+                              <Insets />
                            </VBox.margin>
                         </TextField>
+                         <Text fx:id="emailErrorText" fill="RED" text="This email already exists" visible="false">
+                             <font>
+                                 <Font size="10.0" />
+                             </font>
+                             <VBox.margin>
+                                 <Insets bottom="20.0" />
+                             </VBox.margin>
+                         </Text>
                         <Text layoutX="50.0" layoutY="113.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password">
                            <VBox.margin>
                               <Insets />
@@ -63,32 +63,62 @@
                               <Font name="System Bold" size="12.0" />
                            </font>
                         </Text>
-                        <PasswordField style="-fx-background-color: white; -fx-border-width: 0.1; -fx-border-color: black;">
+                        <PasswordField fx:id="passwordField" style="-fx-background-color: white; -fx-border-width: 0.1; -fx-border-color: black;">
                            <VBox.margin>
-                              <Insets bottom="40.0" />
+                              <Insets />
                            </VBox.margin>
                         </PasswordField>
+                        <Text fx:id="passwordErrorText" fill="RED" layoutX="50.0" layoutY="154.0" text="pass" visible="false">
+                           <font>
+                              <Font size="10.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </Text>
+                        <Text layoutX="50.0" layoutY="189.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Password">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Text>
+                        <PasswordField fx:id="confirmPasswordField" layoutX="50.0" layoutY="193.0" style="-fx-background-color: white; -fx-border-width: 0.1; -fx-border-color: black;" />
+                        <Text fx:id="confirmPasswordErrorText" fill="RED" layoutX="50.0" layoutY="230.0" text="Password must be the same" visible="false">
+                           <font>
+                              <Font size="10.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </Text>
                         <Text layoutX="50.0" layoutY="113.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Username">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
                         </Text>
-                        <TextField layoutX="50.0" layoutY="116.0" prefHeight="27.0" prefWidth="356.0" style="-fx-background-color: white; -fx-border-color: black; -fx-border-width: 0.1;">
+                        <TextField fx:id="usernameField" layoutX="50.0" layoutY="116.0" prefHeight="27.0" prefWidth="356.0" style="-fx-background-color: white; -fx-border-color: black; -fx-border-width: 0.1;">
                            <VBox.margin>
                               <Insets bottom="40.0" />
                            </VBox.margin>
                         </TextField>
+                         <Text fx:id="usernameErrorText" fill="RED" visible="false">
+                             <font>
+                                 <Font size="10.0" />
+                             </font>
+                             <VBox.margin>
+                                 <Insets bottom="20.0" />
+                             </VBox.margin>
+                         </Text>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Date of Birth">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
                         </Text>
-                        <DatePicker prefHeight="27.0" prefWidth="141.0" style="-fx-background-color: white;">
+                        <DatePicker fx:id="birthPicker" prefHeight="27.0" prefWidth="141.0" style="-fx-background-color: white;">
                            <VBox.margin>
                               <Insets bottom="40.0" />
                            </VBox.margin>
                         </DatePicker>
-                        <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="409.0" style="-fx-background-color: #009DFF;" text="Sign Up" textFill="WHITE">
+                        <Button fx:id="signUpButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="409.0" style="-fx-background-color: #009DFF;" text="Sign Up" textFill="WHITE">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
@@ -100,6 +130,9 @@
                            <font>
                               <Font size="10.0" />
                            </font>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
                         </Text>
                      </children>
                      <padding>

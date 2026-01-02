@@ -1,9 +1,11 @@
 package com.example.finalprojectoop;
 import javafx.animation.*;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -27,7 +29,8 @@ import java.util.List;
 
 public class HelloController {
     @FXML
-    private StackPane stack;
+    private StackPane exitStack;
+    ExitWindow exitWindow = new ExitWindow();
 
     @FXML
     private Rectangle rect;
@@ -41,35 +44,51 @@ public class HelloController {
     @FXML private Button loginButton2;
     @FXML private Button searchButton;
 
-    ExitWindow exitWindow = new ExitWindow();
+    @FXML private VBox visitorMenu;
+    @FXML private VBox userMenu;
+    @FXML private HBox user;
+    @FXML private ButtonBar visitor;
+    @FXML private Button logoutButton;
+    @FXML private Button logout;
+    @FXML private Button profileButton;
 
-    private boolean inside = false;
+    //menu
+    private boolean isPointerInsideLogo = false;
 
+    //Scroll
+    @FXML private ScrollPane mainScroll;    // fx:id in FXML
+    @FXML private VBox contentVBox;         // fx:id in FXML
+
+    // Config
+    private final Duration ANIM_DURATION = Duration.millis(450);
+    private final double SCROLL_THRESHOLD = 5.0; // ignore very small deltas (touchpad noise)
+
+    private final List<Node> snapNodes = new ArrayList<>();
+    private final List<Double> snapVValues = new ArrayList<>();
+    private boolean animating = false;
 
     @FXML
     public void initialize() {
+        if (Session.getInstance().getUsername() != null){
+            onLogIn();
+        }
+        else {
+            onLogOut();
+        }
         signupButton.setOnAction(e -> openSignupPage());
         signinButton2.setOnAction(e -> openSignupPage());
         loginButton.setOnAction(e -> openLoginPage());
         loginButton2.setOnAction(e -> openLoginPage());
 
-        signupButton.setOnMouseEntered(e -> signupButton.setStyle("-fx-text-fill: #009DFF;"));
-        signupButton.setOnMouseExited(e -> signupButton.setStyle("-fx-text-fill: white;"));
-        signinButton2.setOnMouseEntered(e -> signinButton2.setStyle("-fx-text-fill: #009DFF;"));
-        signinButton2.setOnMouseExited(e -> signinButton2.setStyle("-fx-text-fill: white;"));
-        loginButton.setOnMouseEntered(e -> loginButton.setStyle("-fx-text-fill: #009DFF;"));
-        loginButton.setOnMouseExited(e -> loginButton.setStyle("-fx-text-fill: white;"));
-        loginButton2.setOnMouseEntered(e -> loginButton2.setStyle("-fx-text-fill: #009DFF;"));
-        loginButton2.setOnMouseExited(e -> loginButton2.setStyle("-fx-text-fill: white;"));
         searchButton.setOnMouseEntered(e -> searchButton.setStyle("-fx-text-fill: #009DFF; -fx-background-color: #111318; -fx-background-radius: 20"));
         searchButton.setOnMouseExited(e -> searchButton.setStyle("-fx-text-fill: white; -fx-background-color: #111318; -fx-background-radius: 20"));
 
         rect.setManaged(false); // IMPORTANT: rectangle no longer affects layout
 
-        stack.widthProperty().addListener((obs, oldV, newV) ->
+        exitStack.widthProperty().addListener((obs, oldV, newV) ->
                 rect.setWidth(newV.doubleValue()));
 
-        stack.heightProperty().addListener((obs, oldV, newV) ->
+        exitStack.heightProperty().addListener((obs, oldV, newV) ->
                 rect.setHeight(newV.doubleValue()));
 
 
@@ -91,11 +110,15 @@ public class HelloController {
         logo.setOnMouseExited(e -> hideMenuIfNeeded());
 
         // menu hover -> use the VBox, not the HBox
-        menuContent.setOnMouseEntered(e -> inside = true);
+        menuContent.setOnMouseEntered(e -> isPointerInsideLogo = true);
         menuContent.setOnMouseExited(e -> hideMenuIfNeeded());
 
+        logoutButton.setOnAction(e ->  { Session.getInstance().clear(); openLoginPage();});
+        logout.setOnAction(e ->  { Session.getInstance().clear(); openLoginPage();});
+
+        profileButton.setOnAction(e ->  openUserPage());
         // Make sure the stack pane can receive key events
-        exitWindow.exitWindow(stack);
+        exitWindow.exitWindow(exitStack);
     }
     private void openSignupPage() {
         try {
@@ -106,7 +129,7 @@ public class HelloController {
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(signupRoot, stage.getWidth(), stage.getHeight());
-
+            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
             stage.setScene(scene);
 
             // Reapply maximize layout
@@ -127,6 +150,28 @@ public class HelloController {
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(loginRoot, stage.getWidth(), stage.getHeight());
+            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+            stage.setScene(scene);
+
+            // Reapply maximize layout
+            stage.setMaximized(true);
+
+            stage.show();
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+    private void openUserPage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("user_page.fxml"));
+            VBox loginRoot = loader.load();
+
+            Stage stage = (Stage) signupButton.getScene().getWindow();
+
+            // IMPORTANT: Keep the current stage size
+            Scene scene = new Scene(loginRoot, stage.getWidth(), stage.getHeight());
+            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
 
             stage.setScene(scene);
 
@@ -142,7 +187,7 @@ public class HelloController {
 
 
     private void showMenu() {
-        inside = true;
+        isPointerInsideLogo = true;
         menuBox.setVisible(true);
 
         FadeTransition ft = new FadeTransition(Duration.millis(150), menuBox);
@@ -151,12 +196,12 @@ public class HelloController {
     }
 
     private void hideMenuIfNeeded() {
-        inside = false;
+        isPointerInsideLogo = false;
 
         // small delay prevents flicker
         PauseTransition delay = new PauseTransition(Duration.millis(120));
         delay.setOnFinished(ev -> {
-            if (!inside) {
+            if (!isPointerInsideLogo) {
                 FadeTransition ft = new FadeTransition(Duration.millis(150), menuBox);
                 ft.setToValue(0);
                 ft.setOnFinished(f -> menuBox.setVisible(false));
@@ -292,16 +337,23 @@ public class HelloController {
     private static double clamp(double x, double a, double b) {
         return Math.max(a, Math.min(b, x));
     }
-    @FXML private ScrollPane mainScroll;    // fx:id in FXML
-    @FXML private VBox contentVBox;         // fx:id in FXML
 
-    // Config
-    private final Duration ANIM_DURATION = Duration.millis(450);
-    private final double SCROLL_THRESHOLD = 5.0; // ignore very small deltas (touchpad noise)
+    private void onLogIn(){
+        visitorMenu.setVisible(false);
+        visitor.setVisible(false);
 
-    private final List<Node> snapNodes = new ArrayList<>();
-    private final List<Double> snapVValues = new ArrayList<>();
-    private boolean animating = false;
+        user.setVisible(true);
+        userMenu.setVisible(true);
+    }
+
+    private void onLogOut(){
+        visitorMenu.setVisible(true);
+        visitor.setVisible(true);
+
+        user.setVisible(false);
+        userMenu.setVisible(false);
+    }
+
 
 
 
