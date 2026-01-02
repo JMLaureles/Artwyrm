@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<VBox fx:id="parent" prefWidth="1920.0" style="-fx-background-color: #111318;" stylesheets="style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.UserPageController">
+   <children>
+      <StackPane fx:id="exitStack">
+         <children>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #111318;">
+               <content>
+                  <VBox>
+                     <children>
+                        <AnchorPane style="-fx-background-color: #111318;">
+                           <children>
+                              <ImageView fx:id="logo" fitHeight="47.0" fitWidth="80.0" layoutX="76.0" layoutY="4.0" AnchorPane.leftAnchor="20.0">
+                                 <image>
+                                    <Image url="@images/artwyrm_logo4.png" />
+                                 </image>
+                              </ImageView>
+                              <ButtonBar layoutY="12.0" AnchorPane.rightAnchor="20.0">
+                                 <buttons>
+                                    <Button fx:id="signupButton" mnemonicParsing="false" text="Sign up" textAlignment="RIGHT" textFill="WHITE" />
+                                    <Button fx:id="loginButton" mnemonicParsing="false" text="Login" textAlignment="RIGHT" textFill="WHITE" />
+                                 </buttons>
+                              </ButtonBar>
+                           </children>
+                        </AnchorPane>
+                        <StackPane fx:id="stackProfile" alignment="TOP_LEFT" prefHeight="142.0" prefWidth="1920.0">
+                           <children>
+                              <ImageView fx:id="banner" fitHeight="351.0" fitWidth="1920.0">
+                                 <image>
+                                    <Image url="@images/banner.png" />
+                                 </image>
+                              </ImageView>
+                              <HBox fx:id="hboxProfile" alignment="BOTTOM_LEFT" prefWidth="1920.0" spacing="10.0">
+                                 <children>
+                                    <ImageView fx:id="profilepic" fitHeight="96.0" fitWidth="132.0" preserveRatio="true">
+                                       <image>
+                                          <Image url="@images/Ellipse%204.png" />
+                                       </image>
+                                    </ImageView>
+                                    <VBox fx:id="vboxInsideHBox" alignment="BOTTOM_LEFT" prefWidth="1706.0">
+                                       <children>
+                                          <Label fx:id="usernameLabel" text="Username" textFill="WHITE" wrapText="true">
+                                             <font>
+                                                <Font name="System Bold" size="28.0" />
+                                             </font>
+                                          </Label>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Headline | Digital Arts | 3D Printing" />
+                                       </children>
+                                    </VBox>
+                                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="4.9 out of 5 ratings" />
+                                 </children>
+                                 <StackPane.margin>
+                                    <Insets />
+                                 </StackPane.margin>
+                                 <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                 </padding>
+                              </HBox>
+                           </children>
+                        </StackPane>
+                        <TabPane style="-fx-background-color: #111318;" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="NEVER">
+                          <tabs>
+                            <Tab text="Gallery">
+                              <content>
+      
+                                          <VBox alignment="TOP_CENTER" prefHeight="1307.0" prefWidth="1920.0" spacing="20.0">
+                                             <children>
+                                                <HBox alignment="TOP_CENTER" prefWidth="1920.0">
+                                                   <children>
+                                                      <AnchorPane prefHeight="342.0" prefWidth="200.0" />
+                                                       <StackPane fx:id="mainShowcaseContainer" alignment="TOP_CENTER" prefHeight="586.0" prefWidth="1349.0">
+      
+                                                           <children>
+      
+                                                               <!-- MAIN IMAGE -->
+                                                               <ImageView fx:id="mainShowcase" fitHeight="550" fitWidth="1800" preserveRatio="true" />
+      
+                                                                     <!-- RIGHT ARROW -->
+                                                               <Button fx:id="btnNext" style="-fx-font-size: 40; -fx-text-fill: white; -fx-background-color: transparent;" text="&gt;" StackPane.alignment="CENTER_RIGHT" />
+      
+                                                               <!-- LEFT ARROW -->
+                                                               <Button fx:id="btnPrev" style="-fx-font-size: 40; -fx-text-fill: white; -fx-background-color: transparent;" text="&lt;" StackPane.alignment="CENTER_LEFT">
+                                                         <font>
+                                                            <Font name="Agency FB" size="12.0" />
+                                                         </font>
+                                                      </Button>
+      
+                                                           </children>
+                                                   <HBox.margin>
+                                                      <Insets top="50.0" />
+                                                   </HBox.margin>
+      
+                                                       </StackPane>
+                                                      <AnchorPane prefHeight="200.0" prefWidth="200.0" />
+                                                   </children>
+                                                </HBox>
+                                          <FlowPane fx:id="gallery" hgap="20.0" prefHeight="781.0" prefWidth="1840.0" vgap="20.0" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <ImageView fitHeight="133.0" fitWidth="200.0">
+                                                   <image>
+                                                      <Image url="@images/signup_image.jpg" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView fitHeight="133.0" fitWidth="200.0">
+                                                   <image>
+                                                      <Image url="@images/signup_image.jpg" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView>
+                                                   <image>
+                                                      <Image url="@images/Discord.png" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView>
+                                                   <image>
+                                                      <Image url="@images/Instagram.png" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView fitHeight="128.0" fitWidth="200.0">
+                                                   <image>
+                                                      <Image url="@images/img4_home.png" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView fitHeight="353.0" fitWidth="536.0">
+                                                   <image>
+                                                      <Image url="@images/fragile_flowers_46_by_suspicioussmoothie_dkkau6h-pre.jpg" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView fitHeight="114.0" fitWidth="200.0">
+                                                   <image>
+                                                      <Image url="@images/card_normal.png" />
+                                                   </image>
+                                                </ImageView>
+                                             </children>
+                                             <VBox.margin>
+                                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                             </VBox.margin>
+                                          </FlowPane>
+                                             </children>
+                                       <padding>
+                                          <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                       </padding>
+                                          </VBox>
+                  
+                              </content>
+                            </Tab>
+                            <Tab text="About">
+                              <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                              </content>
+                            </Tab>
+                              <Tab text="Pricing">
+                                  <content>
+      
+                                      <VBox fx:id="pricingLayout" alignment="TOP_CENTER" spacing="40" style="-fx-background-color: #111318;">
+                                          <children>
+      
+                                              <!-- RESPONSIVE PRICING CARD -->
+                                              <HBox alignment="CENTER">
+                                                  <children>
+            
+                                                      <HBox fx:id="pricingBlock" alignment="CENTER" maxWidth="900" minWidth="400" spacing="30" style="-fx-border-color: #0C99F4; -fx-border-radius: 40; -fx-background-radius: 40;">
+            
+                                                          <padding>
+                                                              <Insets bottom="40" left="40" right="40" top="40" />
+                                                          </padding>
+            
+                                                          <children>
+            
+                                                              <!-- LEFT SECTION -->
+                                                              <VBox alignment="CENTER_LEFT" spacing="20">
+                                                                  <children>
+                                                                      <Label text="\$99" textFill="WHITE">
+                                                                          <font>
+                                                                              <Font name="System Bold" size="48" />
+                                                                          </font>
+                                                                      </Label>
+            
+                                                                      <Label text="Premium Package" textFill="WHITE">
+                                                                          <font>
+                                                                              <Font name="System Bold" size="32" />
+                                                                          </font>
+                                                                      </Label>
+            
+                                                                      <Text fill="WHITE" text="Fully responsive layout demo. This text will wrap automatically." wrappingWidth="350" />
+                                                                  </children>
+                                                              </VBox>
+            
+                                                              <!-- RIGHT SECTION -->
+                                                              <ImageView fitWidth="250" preserveRatio="true">
+                                                                  <image>
+                                                                      <Image url="@images/fragile_flowers_46_by_suspicioussmoothie_dkkau6h-pre.jpg" />
+                                                                  </image>
+                                                              </ImageView>
+            
+                                                          </children>
+                                                   <HBox.margin>
+                                                      <Insets bottom="60.0" top="60.0" />
+                                                   </HBox.margin>
+                                                      </HBox>
+      
+                                                  </children>
+                                             <VBox.margin>
+                                                <Insets />
+                                             </VBox.margin>
+                                              </HBox>
+      
+                                          </children>
+                                      </VBox>
+      
+                                  </content>
+                              </Tab>
+                              <Tab text="Reviews">
+                                <content>
+                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                                </content>
+                              </Tab>
+                          </tabs>
+                        </TabPane>
+                        <StackPane fx:id="stack" prefHeight="341.0" prefWidth="851.0">
+                           <children>
+                              <Rectangle fx:id="rect" arcHeight="10.0" arcWidth="5.0" height="415.0" stroke="BLACK" strokeType="INSIDE" width="845.0" StackPane.alignment="TOP_CENTER">
+                                 <fill>
+                                    <LinearGradient endX="0.2907801418439716" endY="0.05437352245862881" startX="0.2978723404255319" startY="1.0">
+                                       <stops>
+                                          <Stop>
+                                             <color>
+                                                <Color red="0.06666667014360428" green="0.07450980693101883" blue="0.0941176488995552" />
+                                             </color>
+                                          </Stop>
+                                          <Stop offset="1.0">
+                                             <color>
+                                                <Color red="0.14901961386203766" green="0.16862745583057404" blue="0.21176470816135406" />
+                                             </color>
+                                          </Stop>
+                                       </stops>
+                                    </LinearGradient>
+                                 </fill>
+                              </Rectangle>
+                              <HBox alignment="CENTER" prefHeight="420.0" prefWidth="851.0">
+                                 <children>
+                                    <VBox alignment="CENTER" prefHeight="347.0" prefWidth="495.0" spacing="50.0">
+                                       <children>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="About Us" textAlignment="CENTER">
+                                             <font>
+                                                <Font name="System Bold" size="18.0" />
+                                             </font>
+                                          </Text>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Contact Us" textAlignment="CENTER">
+                                             <font>
+                                                <Font name="System Bold" size="18.0" />
+                                             </font>
+                                          </Text>
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" prefHeight="415.0" prefWidth="373.0">
+                                       <children>
+                                          <ImageView fitHeight="162.0" fitWidth="279.0">
+                                             <image>
+                                                <Image url="@images/artwyrm_logo3.png" />
+                                             </image>
+                                          </ImageView>
+                                          <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                                             <children>
+                                                <ImageView>
+                                                   <image>
+                                                      <Image url="@images/Discord.png" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView>
+                                                   <image>
+                                                      <Image url="@images/Instagram.png" />
+                                                   </image>
+                                                </ImageView>
+                                                <ImageView>
+                                                   <image>
+                                                      <Image url="@images/Facebook.png" />
+                                                   </image>
+                                                </ImageView>
+                                             </children>
+                                          </HBox>
+                                          <ImageView fitHeight="14.0" fitWidth="199.0" VBox.vgrow="ALWAYS">
+                                             <image>
+                                                <Image url="@images/footercopyright.png" />
+                                             </image>
+                                             <VBox.margin>
+                                                <Insets />
+                                             </VBox.margin>
+                                          </ImageView>
+                                       </children>
+                                    </VBox>
+                                    <VBox alignment="CENTER" prefHeight="347.0" prefWidth="495.0" spacing="50.0">
+                                       <children>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Terms of Service" textAlignment="CENTER">
+                                             <font>
+                                                <Font name="System Bold" size="18.0" />
+                                             </font>
+                                          </Text>
+                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Privacy Policy" textAlignment="CENTER">
+                                             <font>
+                                                <Font name="System Bold" size="18.0" />
+                                             </font>
+                                          </Text>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </StackPane>
+   </children>
+</VBox>
