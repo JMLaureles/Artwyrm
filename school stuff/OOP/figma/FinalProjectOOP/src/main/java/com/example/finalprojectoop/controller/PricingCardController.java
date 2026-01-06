@@ -1,4 +1,4 @@
-package com.example.finalprojectoop;
+package com.example.finalprojectoop.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

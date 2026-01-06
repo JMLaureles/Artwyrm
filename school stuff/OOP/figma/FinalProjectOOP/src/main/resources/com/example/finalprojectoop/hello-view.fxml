@@ -9,7 +9,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="853.0" style="-fx-background-color: #111318;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.HelloController">
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="853.0" style="-fx-background-color: #111318;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.HelloController">
    <children>
       <StackPane alignment="TOP_LEFT" prefHeight="3376.0" prefWidth="619.0" VBox.vgrow="ALWAYS">
          <children>
@@ -40,9 +40,9 @@
                                           <HBox fx:id="user" alignment="CENTER_RIGHT" layoutX="643.0" prefHeight="48.0" prefWidth="200.0" visible="false" AnchorPane.rightAnchor="20.0">
                                              <children>
                                                 <Button fx:id="logout" mnemonicParsing="false" styleClass="hover-blue" text="Log out" textFill="WHITE" />
-                                                 <ImageView fitHeight="47.0" fitWidth="80.0">
+                                                 <ImageView fx:id="profilepic" fitHeight="47.0" fitWidth="80.0">
                                                      <image>
-                                                         <Image url="@images/user_profile.png" />
+                                                         <Image url="@images/profile/default_pfp.png" />
                                                      </image>
                                                  </ImageView>
                                              </children>

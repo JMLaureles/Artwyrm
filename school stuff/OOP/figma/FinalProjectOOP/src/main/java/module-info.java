@@ -17,4 +17,8 @@ module com.example.finalprojectoop {
     exports com.example.finalprojectoop;
     exports com.example.finalprojectoop.dao;
     opens com.example.finalprojectoop.dao to javafx.fxml;
+    exports com.example.finalprojectoop.model;
+    opens com.example.finalprojectoop.model to javafx.fxml;
+    exports com.example.finalprojectoop.controller;
+    opens com.example.finalprojectoop.controller to javafx.fxml;
 }

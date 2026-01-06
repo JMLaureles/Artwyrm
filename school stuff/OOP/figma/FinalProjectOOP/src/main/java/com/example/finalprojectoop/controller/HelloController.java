@@ -1,27 +1,32 @@
-package com.example.finalprojectoop;
+package com.example.finalprojectoop.controller;
+import com.example.finalprojectoop.Database;
+import com.example.finalprojectoop.ExitWindow;
+import com.example.finalprojectoop.RequestUser;
+import com.example.finalprojectoop.Session;
 import javafx.animation.*;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import javafx.scene.Node;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -51,6 +56,8 @@ public class HelloController {
     @FXML private Button logoutButton;
     @FXML private Button logout;
     @FXML private Button profileButton;
+
+    @FXML private ImageView profilepic;
 
     //menu
     private boolean isPointerInsideLogo = false;
@@ -116,20 +123,23 @@ public class HelloController {
         logoutButton.setOnAction(e ->  { Session.getInstance().clear(); openLoginPage();});
         logout.setOnAction(e ->  { Session.getInstance().clear(); openLoginPage();});
 
-        profileButton.setOnAction(e ->  openUserPage());
+        profileButton.setOnAction(e ->  {
+            RequestUser.getInstance().setUsername(Session.getInstance().getUsername());
+            RequestUser.getInstance().setUserId(Session.getInstance().getId());
+            openUserPage();});
         // Make sure the stack pane can receive key events
         exitWindow.exitWindow(exitStack);
     }
     private void openSignupPage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("signup_page.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/signup_page.fxml"));
             VBox signupRoot = loader.load();
 
             Stage stage = (Stage) signupButton.getScene().getWindow();
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(signupRoot, stage.getWidth(), stage.getHeight());
-            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
             stage.setScene(scene);
 
             // Reapply maximize layout
@@ -143,14 +153,14 @@ public class HelloController {
     }
     private void openLoginPage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("login_page.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/login_page.fxml"));
             VBox loginRoot = loader.load();
 
             Stage stage = (Stage) signupButton.getScene().getWindow();
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(loginRoot, stage.getWidth(), stage.getHeight());
-            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
             stage.setScene(scene);
 
             // Reapply maximize layout
@@ -164,14 +174,14 @@ public class HelloController {
     }
     private void openUserPage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("user_page.fxml"));
-            VBox loginRoot = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/user_page.fxml"));
+            StackPane loginRoot = loader.load();
 
             Stage stage = (Stage) signupButton.getScene().getWindow();
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(loginRoot, stage.getWidth(), stage.getHeight());
-            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
 
             stage.setScene(scene);
 
@@ -344,6 +354,7 @@ public class HelloController {
 
         user.setVisible(true);
         userMenu.setVisible(true);
+        setPfp();
     }
 
     private void onLogOut(){
@@ -352,6 +363,40 @@ public class HelloController {
 
         user.setVisible(false);
         userMenu.setVisible(false);
+    }
+    private void setPfp() {
+
+        int userId = Session.getInstance().getId();
+
+        String sql = """
+    SELECT p.profile_pic
+    FROM users u 
+    JOIN user_profile p ON u.id = p.user_id 
+    WHERE u.id = ?
+""";
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+
+                InputStream profileStream = rs.getBinaryStream("profile_pic");
+                if (profileStream != null) {
+                    profilepic.setImage(new Image(profileStream));
+                }
+                else{
+                    profilepic.setImage(
+                            new Image("/images/default_profile.png")
+                    );
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 

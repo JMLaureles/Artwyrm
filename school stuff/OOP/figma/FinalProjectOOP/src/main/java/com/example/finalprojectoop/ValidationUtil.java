@@ -52,4 +52,24 @@ public class ValidationUtil {
     public static void hideError(Text text) {
         text.setVisible(false);
     }
+
+    /* ===== Pop-up Alert Window ===== */
+
+    public static void showPopUpError(String title, String message) {
+        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null); // Removes the default header icon area
+        alert.setContentText(message);
+
+        // Styling the Alert to match your #111318 theme
+        javafx.scene.control.DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.setStyle("-fx-background-color: #111318; -fx-border-color: #0C99F4; -fx-border-width: 2;");
+
+        // Target the internal labels to turn text white
+        dialogPane.lookupAll(".label").forEach(node ->
+                node.setStyle("-fx-text-fill: white; -fx-font-family: 'System';")
+        );
+
+        alert.showAndWait();
+    }
 }

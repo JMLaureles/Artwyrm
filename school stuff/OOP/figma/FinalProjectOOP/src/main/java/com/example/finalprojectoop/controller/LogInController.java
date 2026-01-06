@@ -1,26 +1,26 @@
-package com.example.finalprojectoop;
+package com.example.finalprojectoop.controller;
 
+import com.example.finalprojectoop.Database;
+import com.example.finalprojectoop.ExitWindow;
+import com.example.finalprojectoop.Session;
+import com.example.finalprojectoop.ValidationUtil;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
 import javafx.scene.image.ImageView;
 
 import java.io.IOException;
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.time.LocalDate;
+
 import static com.example.finalprojectoop.ValidationUtil.*;
 
 public class LogInController {
@@ -76,7 +76,7 @@ public class LogInController {
 
 
     private boolean loginSuccessful(String email, String password) {
-        String sql = "SELECT username, password_hash FROM users WHERE email = ?";
+        String sql = "SELECT username, password_hash, id FROM users WHERE email = ?";
 
         try (Connection conn = Database.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -90,7 +90,8 @@ public class LogInController {
                 if (org.mindrot.jbcrypt.BCrypt.checkpw(password, storedHash)) {
                     // Password matches → store user in session
                     String username = rs.getString("username");
-                    Session.getInstance().setUser(username, email);
+                    int id = rs.getInt("id");
+                    Session.getInstance().setUser(username, email, id);
                     return true;
                 }
             }
@@ -105,13 +106,13 @@ public class LogInController {
 
     private void openHomePage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("hello-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/hello-view.fxml"));
             Parent root = loader.load();
 
             Scene scene = homeButton.getScene(); // get the existing scene
             scene.setRoot(root);                 // swap the root
             scene.getStylesheets().add(
-                    getClass().getResource("style.css").toExternalForm()
+                    getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm()
             ); // add your CSS
 
         } catch (IOException e) {

@@ -105,6 +105,18 @@
     -fx-text-fill: #009DFF;
 }
 
+.popup {
+    -fx-background-color: #181a20;
+    -fx-padding: 25;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #0C99F4;
+    -fx-border-width: 1.5;
+}
+
+#bannerOverlay {
+    -fx-background-color: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+}
 
 
 

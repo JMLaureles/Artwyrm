@@ -1,5 +1,8 @@
-package com.example.finalprojectoop;
+package com.example.finalprojectoop.controller;
 
+import com.example.finalprojectoop.Database;
+import com.example.finalprojectoop.ExitWindow;
+import com.example.finalprojectoop.dao.UserProfileDAO;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -133,42 +136,27 @@ public class SignUpController {
             stmt.executeUpdate();
 
             ResultSet rs = stmt.getGeneratedKeys();
-            int userId = 0;
             if (rs.next()) {
-                userId = rs.getInt(1);
+                int userId = rs.getInt(1);
+                UserProfileDAO.createProfile(userId);
             } else {
-                throw new SQLException("Failed to retrieve user ID!");
+                throw new SQLException("User ID not generated");
             }
-            String defaultPfp = "default_pfp.png";
-            String defaultBanner = "default_banner.png";
-            String defaultHeadline = "Your headline here";
-
-            String sqlProfile = """
-             INSERT INTO user_profile (user_id, profile_pic, banner_pic, headline)
-             VALUES (?, ?, ?, ?)
-             """;
-
-            try (PreparedStatement psProfile = conn.prepareStatement(sqlProfile)) {
-                psProfile.setInt(1, userId);
-                psProfile.setString(2, defaultPfp);
-                psProfile.setString(3, defaultBanner);
-                psProfile.setString(4, defaultHeadline);
-                psProfile.executeUpdate();
-            }
+            //UserProfileDAO.createProfile(rs);
 
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("login_page.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/login_page.fxml"));
             VBox signupRoot = loader.load();
 
             Stage stage = (Stage) homeButton.getScene().getWindow();
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(signupRoot, stage.getWidth(), stage.getHeight());
-            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
             stage.setScene(scene);
 
             // Reapply maximize layout

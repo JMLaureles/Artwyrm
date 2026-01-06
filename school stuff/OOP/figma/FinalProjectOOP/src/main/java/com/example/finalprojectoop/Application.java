@@ -16,9 +16,9 @@ public class Application extends javafx.application.Application {
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
 
         stage.setScene(scene);
-        stage.setMaximized(true);
-        stage.initStyle(StageStyle.TRANSPARENT);
-        scene.setFill(Color.TRANSPARENT);
+        //stage.setMaximized(true);
+        //stage.initStyle(StageStyle.TRANSPARENT);
+        //scene.setFill(Color.TRANSPARENT);
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.setMinWidth(720);
         stage.setMaxWidth(1920);

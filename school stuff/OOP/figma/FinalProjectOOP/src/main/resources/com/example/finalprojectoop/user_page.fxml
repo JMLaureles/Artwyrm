@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.paint.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<VBox fx:id="parent" prefWidth="1920.0" style="-fx-background-color: #111318;" stylesheets="style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.UserPageController">
+<StackPane fx:id="rootStack" prefWidth="1864.0" stylesheets="style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.UserPageController">
+<VBox fx:id="parent" prefWidth="1920.0" style="-fx-background-color: #111318;">
    <children>
       <StackPane fx:id="exitStack">
          <children>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #111318;">
                <content>
-                  <VBox>
+                  <VBox prefHeight="-1.0" minHeight="-1.0">
                      <children>
                         <AnchorPane style="-fx-background-color: #111318;">
                            <children>
@@ -23,22 +39,47 @@
                                     <Image url="@images/artwyrm_logo4.png" />
                                  </image>
                               </ImageView>
-                              <ButtonBar layoutY="12.0" AnchorPane.rightAnchor="20.0">
-                                 <buttons>
-                                    <Button fx:id="signupButton" mnemonicParsing="false" text="Sign up" textAlignment="RIGHT" textFill="WHITE" />
-                                    <Button fx:id="loginButton" mnemonicParsing="false" text="Login" textAlignment="RIGHT" textFill="WHITE" />
-                                 </buttons>
-                              </ButtonBar>
+                                 <StackPane layoutX="922.0" layoutY="2.0" prefHeight="51.0" prefWidth="200.0" AnchorPane.rightAnchor="20.0">
+                                    <children>
+                                    <ButtonBar fx:id="viewLogout" visible="false">
+                                       <buttons>
+                                          <Button fx:id="signupButton" mnemonicParsing="false" text="Sign up" textAlignment="RIGHT" textFill="WHITE" />
+                                          <Button fx:id="loginButton" mnemonicParsing="false" text="Login" textAlignment="RIGHT" textFill="WHITE" />
+                                       </buttons>
+                                    </ButtonBar>
+                                       <HBox fx:id="viewOwner" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="20.0" visible="false">
+                                          <children>
+                                             <ImageView fx:id="addGallery" fitHeight="32.0" fitWidth="32.0">
+                                                <image>
+                                                   <Image url="@images/Add%20New.png" />
+                                                </image>
+                                             </ImageView>
+                                             <Button mnemonicParsing="false" text="Log out" />
+                                          </children>
+                                       </HBox>
+                                        <HBox fx:id="viewViewer" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="20.0" visible="true">
+                                            <children>
+                                                <Button mnemonicParsing="false" text="Log out" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                 </StackPane>
                            </children>
                         </AnchorPane>
                         <StackPane fx:id="stackProfile" alignment="TOP_LEFT" prefHeight="142.0" prefWidth="1920.0">
                            <children>
-                              <ImageView fx:id="banner" fitHeight="351.0" fitWidth="1920.0">
-                                 <image>
-                                    <Image url="@images/banner.png" />
-                                 </image>
-                              </ImageView>
-                              <HBox fx:id="hboxProfile" alignment="BOTTOM_LEFT" prefWidth="1920.0" spacing="10.0">
+                               <Pane fx:id="bannerClipPane" prefHeight="350.0" prefWidth="1920.0">
+                                   <children>
+                                       <ImageView fx:id="banner" preserveRatio="true">
+                                           <image>
+                                               <Image url="@images/banner.png" />
+                                           </image>
+                                       </ImageView>
+
+                                   </children>
+                               </Pane>
+                               <Region fx:id="bannerOverlay" mouseTransparent="true" />
+                              <HBox fx:id="hboxProfile" alignment="BOTTOM_LEFT" prefWidth="1918.0" spacing="10.0">
                                  <children>
                                     <ImageView fx:id="profilepic" fitHeight="96.0" fitWidth="132.0" preserveRatio="true">
                                        <image>
@@ -52,10 +93,14 @@
                                                 <Font name="System Bold" size="28.0" />
                                              </font>
                                           </Label>
-                                          <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Headline | Digital Arts | 3D Printing" />
+                                          <Text fx:id="headline" fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Headline | Digital Arts | 3D Printing" />
                                        </children>
                                     </VBox>
                                     <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="4.9 out of 5 ratings" />
+                                     <Button fx:id="followButton" prefHeight="25.0" prefWidth="270.0" style="-fx-background-color: #0C99F4;" text="+ Follow" textFill="WHITE">
+                                          <font>
+                                             <Font name="System Bold" size="12.0" />
+                                          </font></Button>
                                  </children>
                                  <StackPane.margin>
                                     <Insets />
@@ -66,17 +111,17 @@
                               </HBox>
                            </children>
                         </StackPane>
-                        <TabPane style="-fx-background-color: #111318;" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="NEVER">
+                        <TabPane fx:id="tabPane" minHeight="-Infinity" style="-fx-background-color: #111318;" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
                           <tabs>
                             <Tab text="Gallery">
                               <content>
       
-                                          <VBox alignment="TOP_CENTER" prefHeight="1307.0" prefWidth="1920.0" spacing="20.0">
+                                          <VBox alignment="TOP_CENTER" prefWidth="1920.0" spacing="20.0" prefHeight="-1">
                                              <children>
                                                 <HBox alignment="TOP_CENTER" prefWidth="1920.0">
                                                    <children>
                                                       <AnchorPane prefHeight="342.0" prefWidth="200.0" />
-                                                       <StackPane fx:id="mainShowcaseContainer" alignment="TOP_CENTER" prefHeight="586.0" prefWidth="1349.0">
+                                                       <StackPane fx:id="mainShowcaseContainer" alignment="TOP_CENTER"  minHeight="600.0" prefHeight="600.0" maxHeight="600.0" prefWidth="1349.0">
       
                                                            <children>
       
@@ -101,45 +146,11 @@
                                                        </StackPane>
                                                       <AnchorPane prefHeight="200.0" prefWidth="200.0" />
                                                    </children>
+                                                <padding>
+                                                   <Insets bottom="150.0" top="150.0" />
+                                                </padding>
                                                 </HBox>
-                                          <FlowPane fx:id="gallery" hgap="20.0" prefHeight="781.0" prefWidth="1840.0" vgap="20.0" VBox.vgrow="ALWAYS">
-                                             <children>
-                                                <ImageView fitHeight="133.0" fitWidth="200.0">
-                                                   <image>
-                                                      <Image url="@images/signup_image.jpg" />
-                                                   </image>
-                                                </ImageView>
-                                                <ImageView fitHeight="133.0" fitWidth="200.0">
-                                                   <image>
-                                                      <Image url="@images/signup_image.jpg" />
-                                                   </image>
-                                                </ImageView>
-                                                <ImageView>
-                                                   <image>
-                                                      <Image url="@images/Discord.png" />
-                                                   </image>
-                                                </ImageView>
-                                                <ImageView>
-                                                   <image>
-                                                      <Image url="@images/Instagram.png" />
-                                                   </image>
-                                                </ImageView>
-                                                <ImageView fitHeight="128.0" fitWidth="200.0">
-                                                   <image>
-                                                      <Image url="@images/img4_home.png" />
-                                                   </image>
-                                                </ImageView>
-                                                <ImageView fitHeight="353.0" fitWidth="536.0">
-                                                   <image>
-                                                      <Image url="@images/fragile_flowers_46_by_suspicioussmoothie_dkkau6h-pre.jpg" />
-                                                   </image>
-                                                </ImageView>
-                                                <ImageView fitHeight="114.0" fitWidth="200.0">
-                                                   <image>
-                                                      <Image url="@images/card_normal.png" />
-                                                   </image>
-                                                </ImageView>
-                                             </children>
+                                          <FlowPane fx:id="gallery" hgap="20.0" prefHeight="-1" minHeight="-1" prefWidth="1840.0" vgap="20.0" VBox.vgrow="ALWAYS">
                                              <VBox.margin>
                                                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                              </VBox.margin>
@@ -152,11 +163,31 @@
                   
                               </content>
                             </Tab>
-                            <Tab text="About">
-                              <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-                              </content>
-                            </Tab>
+                              <Tab text="About">
+                                  <content>
+                                      <VBox spacing="50.0">
+                                          <Label fx:id="aboutUserLabel" text="About User" textFill="WHITE">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets />
+                                             </VBox.margin>
+                                          </Label>
+                                          <Label fx:id="locationLabel" text="Philippines" textFill="WHITE">
+                                              <font>
+                                                  <Font name="System Bold" size="12.0" />
+                                              </font>
+                                              <VBox.margin>
+                                                  <Insets />
+                                              </VBox.margin></Label>
+                                          <Text fill="WHITE" text="erhsthsetrhrt" wrappingWidth="667.822265625" />
+                                          <padding>
+                                             <Insets bottom="100.0" left="100.0" right="100.0" top="100.0" />
+                                          </padding>
+                                      </VBox>
+                                  </content>
+                              </Tab>
                               <Tab text="Pricing">
                                   <content>
       
@@ -218,13 +249,10 @@
       
                                   </content>
                               </Tab>
-                              <Tab text="Reviews">
-                                <content>
-                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-                                </content>
-                              </Tab>
+                              <Tab text="Reviews" />
                           </tabs>
                         </TabPane>
+
                         <StackPane fx:id="stack" prefHeight="341.0" prefWidth="851.0">
                            <children>
                               <Rectangle fx:id="rect" arcHeight="10.0" arcWidth="5.0" height="415.0" stroke="BLACK" strokeType="INSIDE" width="845.0" StackPane.alignment="TOP_CENTER">
@@ -323,3 +351,10 @@
       </StackPane>
    </children>
 </VBox>
+    <!-- DARK OVERLAY -->
+    <Rectangle fx:id="overlay" fill="rgba(0,0,0,0.6)" height="9999" managed="false" onMouseClicked="#closePopup" visible="false" width="9999" />
+
+    <!-- POPUP HOST -->
+    <StackPane fx:id="popupHost" managed="false" maxHeight="520" maxWidth="420" prefHeight="520" prefWidth="420" visible="false" />
+
+</StackPane>
