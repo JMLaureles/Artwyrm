@@ -4,22 +4,32 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 import javafx.scene.text.Text;
 
 public class PricingCardController {
-
-    @FXML private Label labelPrice;
-    @FXML private Label labelTitle;
+    @FXML private HBox onCreate, createNew;
+    @FXML private Label labelPrice, labelTitle;
     @FXML private Text labelDescription;
     @FXML private ImageView imagePreview;
 
-    public void setData(String price, String title, String description, String imageUrl) {
-        labelPrice.setText(price);
-        labelTitle.setText(title);
-        labelDescription.setText(description);
+    // Call this for existing data
+    public void setDataMode(double price, String title, String desc, Image img) {
+        onCreate.setVisible(true);
+        createNew.setVisible(false);
 
-        if (imageUrl != null) {
-            imagePreview.setImage(new Image(imageUrl));
-        }
+        labelPrice.setText(String.valueOf(price) + "$");
+        labelTitle.setText(title);
+        labelDescription.setText(desc);
+        imagePreview.setImage(img);
+    }
+
+    // Call this for the "Plus" button
+    public void setCreateMode(Runnable onAction) {
+        onCreate.setVisible(false);
+        createNew.setVisible(true);
+
+        createNew.setOnMouseClicked(e -> onAction.run());
+        createNew.setCursor(javafx.scene.Cursor.HAND);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.finalprojectoop;
 
+import com.example.finalprojectoop.controller.EditPricingController;
 import com.example.finalprojectoop.controller.EditProfileController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -15,26 +16,7 @@ public class PopupManager {
         this.popupHost = popupHost;
         this.overlay = overlay;
     }
-    /*
-    public void show(String fxmlPath) {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(fxmlPath)
-            );
-            Parent popup = loader.load();
 
-            popupHost.getChildren().setAll(popup);
-
-            overlay.setVisible(true);
-            overlay.setManaged(true);
-
-            popupHost.setVisible(true);
-            popupHost.setManaged(true);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }*/
     public void show(String fxmlPath) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
@@ -44,6 +26,9 @@ public class PopupManager {
             if (controller instanceof EditProfileController editController) {
                 editController.setPopupManager(this);
             }
+            else if (controller instanceof EditPricingController pricingController) {
+                pricingController.setPopupManager(this);
+            }
 
             popupHost.getChildren().setAll(popup);
 
@@ -52,6 +37,7 @@ public class PopupManager {
             overlay.setManaged(true);
             popupHost.setVisible(true);
             popupHost.setManaged(true);
+
 
         } catch (Exception e) {
             System.err.println("Popup Load Error: " + e.getMessage());

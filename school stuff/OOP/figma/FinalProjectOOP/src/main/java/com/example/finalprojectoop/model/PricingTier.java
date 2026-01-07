@@ -3,7 +3,7 @@ package com.example.finalprojectoop.model;
 public class PricingTier {
     private String title;
     private String description;
-    private String price;
+    private double price;
     private byte[] image;
 
     public String getTitle() {
@@ -18,10 +18,10 @@ public class PricingTier {
     public void setDescription(String description) {
         this.description = description;
     }
-    public String getPrice() {
+    public double getPrice() {
         return price;
     }
-    public void setPrice(String price) {
+    public void setPrice(double price) {
         this.price = price;
     }
     public byte[] getImage() {

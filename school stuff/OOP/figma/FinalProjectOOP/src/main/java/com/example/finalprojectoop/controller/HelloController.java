@@ -76,6 +76,7 @@ public class HelloController {
 
     @FXML
     public void initialize() {
+        Session.getInstance().setUser("r", "r", 23);
         if (Session.getInstance().getUsername() != null){
             onLogIn();
         }

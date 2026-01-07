@@ -2,6 +2,8 @@ package com.example.finalprojectoop.controller;
 
 import com.example.finalprojectoop.*;
 import com.example.finalprojectoop.dao.GalleryDAO;
+import com.example.finalprojectoop.dao.PricingDAO;
+import com.example.finalprojectoop.model.PricingTier;
 import javafx.animation.ScaleTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -102,6 +104,7 @@ public class UserPageController {
         loadGallery(RequestUser.getInstance().getUserId());
         imageGlow();
 
+
         /*// 1. Get the VBox inside the first tab
         Node galleryContent = tabPane.getTabs().get(0).getContent();
 
@@ -185,30 +188,70 @@ public class UserPageController {
 
     }
 
-    /*public void loadPricingFromDatabase() {
-        List<PricingItem> items = database.getPricingItems();
 
-        for (PricingItem item : items) {
+    public void setupPricingTab() {
+        // 1. Clear existing (if refreshing)
+        pricingLayout.getChildren().clear();
 
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/pricing-card.fxml"));
-                HBox card = loader.load();
+        // 2. Load existing cards from DB (Placeholder for now)
+        loadCardsFromDB();
 
-                PricingCardController controller = loader.getController();
-                controller.setData(
-                        item.getPrice(),
-                        item.getTitle(),
-                        item.getDescription(),
-                        item.getImageUrl()
-                );
 
-                pricingLayout.getChildren().add(card);
+    }
+    private void loadCardsFromDB() {
+        int userId = RequestUser.getInstance().getUserId();
+
+        // Fetch tiers from DAO
+        List<PricingTier> tiers = PricingDAO.getPricingByUserId(userId);
+
+        for (PricingTier tier : tiers) {
+            Image cardImg = null;
+
+            // Convert byte[] from model to JavaFX Image
+            if (tier.getImage() != null && tier.getImage().length > 0) {
+                cardImg = new Image(new ByteArrayInputStream(tier.getImage()));
+            } else {
+                // Default image if no binary data exists
+                cardImg = new Image(getClass().getResourceAsStream("/images/default_pricing.png"));
             }
-            catch (Exception e) {
-                e.printStackTrace();
-            }
+
+            // Call your UI helper method
+            addPricingCardUI(tier.getPrice(), tier.getTitle(), tier.getDescription(), cardImg);
         }
-    }*/
+    }
+
+    private void addCreateNewCard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/pricing-card.fxml"));
+            HBox card = loader.load();
+
+            PricingCardController controller = loader.getController();
+            controller.setCreateMode(() -> {
+                System.out.println("Opening Popup...");
+                popupManager.show("edit_pricing.fxml");
+            });
+
+            pricingLayout.getChildren().add(card);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    public void addPricingCardUI(double price, String title, String desc, Image img) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/pricing-card.fxml"));
+            HBox card = loader.load();
+
+            PricingCardController controller = loader.getController();
+            controller.setDataMode(price, title, desc, img);
+
+            // Add at index size - 1 so the "Create New" card stays at the very bottom
+            int index = Math.max(0, pricingLayout.getChildren().size() - 1);
+            pricingLayout.getChildren().add(index, card);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 
     public void addImageFromDB(Image img) {
@@ -267,16 +310,22 @@ public class UserPageController {
         viewLogout.setVisible(false);
         viewViewer.setVisible(true);
         viewOwner.setVisible(false);
+        setupPricingTab();
     }
     private void onLogout() {
         viewLogout.setVisible(true);
         viewViewer.setVisible(false);
         viewOwner.setVisible(false);
+        setupPricingTab();
     }
     private void onLoginOwner() {
         viewLogout.setVisible(false);
         viewViewer.setVisible(false);
         viewOwner.setVisible(true);
+
+        // 3. ALWAYS add the "Create New" card at the end
+        setupPricingTab();
+        addCreateNewCard();
     }
     private void setupUser() {
 

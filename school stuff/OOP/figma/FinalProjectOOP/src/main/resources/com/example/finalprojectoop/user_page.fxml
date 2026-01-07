@@ -1,36 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<StackPane fx:id="rootStack" prefWidth="1864.0" stylesheets="style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.UserPageController">
+<StackPane fx:id="rootStack" prefWidth="1864.0" stylesheets="style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.UserPageController">
 <VBox fx:id="parent" prefWidth="1920.0" style="-fx-background-color: #111318;">
    <children>
       <StackPane fx:id="exitStack">
          <children>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: #111318;">
                <content>
-                  <VBox prefHeight="-1.0" minHeight="-1.0">
+                  <VBox minHeight="-1.0" prefHeight="-1.0">
                      <children>
                         <AnchorPane style="-fx-background-color: #111318;">
                            <children>
@@ -116,12 +101,12 @@
                             <Tab text="Gallery">
                               <content>
       
-                                          <VBox alignment="TOP_CENTER" prefWidth="1920.0" spacing="20.0" prefHeight="-1">
+                                          <VBox alignment="TOP_CENTER" prefHeight="-1" prefWidth="1920.0" spacing="20.0">
                                              <children>
                                                 <HBox alignment="TOP_CENTER" prefWidth="1920.0">
                                                    <children>
                                                       <AnchorPane prefHeight="342.0" prefWidth="200.0" />
-                                                       <StackPane fx:id="mainShowcaseContainer" alignment="TOP_CENTER"  minHeight="600.0" prefHeight="600.0" maxHeight="600.0" prefWidth="1349.0">
+                                                       <StackPane fx:id="mainShowcaseContainer" alignment="TOP_CENTER" maxHeight="600.0" minHeight="600.0" prefHeight="600.0" prefWidth="1349.0">
       
                                                            <children>
       
@@ -150,7 +135,7 @@
                                                    <Insets bottom="150.0" top="150.0" />
                                                 </padding>
                                                 </HBox>
-                                          <FlowPane fx:id="gallery" hgap="20.0" prefHeight="-1" minHeight="-1" prefWidth="1840.0" vgap="20.0" VBox.vgrow="ALWAYS">
+                                          <FlowPane fx:id="gallery" hgap="20.0" minHeight="-1" prefHeight="-1" prefWidth="1840.0" vgap="20.0" VBox.vgrow="ALWAYS">
                                              <VBox.margin>
                                                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                                              </VBox.margin>
@@ -192,59 +177,7 @@
                                   <content>
       
                                       <VBox fx:id="pricingLayout" alignment="TOP_CENTER" spacing="40" style="-fx-background-color: #111318;">
-                                          <children>
-      
-                                              <!-- RESPONSIVE PRICING CARD -->
-                                              <HBox alignment="CENTER">
-                                                  <children>
-            
-                                                      <HBox fx:id="pricingBlock" alignment="CENTER" maxWidth="900" minWidth="400" spacing="30" style="-fx-border-color: #0C99F4; -fx-border-radius: 40; -fx-background-radius: 40;">
-            
-                                                          <padding>
-                                                              <Insets bottom="40" left="40" right="40" top="40" />
-                                                          </padding>
-            
-                                                          <children>
-            
-                                                              <!-- LEFT SECTION -->
-                                                              <VBox alignment="CENTER_LEFT" spacing="20">
-                                                                  <children>
-                                                                      <Label text="\$99" textFill="WHITE">
-                                                                          <font>
-                                                                              <Font name="System Bold" size="48" />
-                                                                          </font>
-                                                                      </Label>
-            
-                                                                      <Label text="Premium Package" textFill="WHITE">
-                                                                          <font>
-                                                                              <Font name="System Bold" size="32" />
-                                                                          </font>
-                                                                      </Label>
-            
-                                                                      <Text fill="WHITE" text="Fully responsive layout demo. This text will wrap automatically." wrappingWidth="350" />
-                                                                  </children>
-                                                              </VBox>
-            
-                                                              <!-- RIGHT SECTION -->
-                                                              <ImageView fitWidth="250" preserveRatio="true">
-                                                                  <image>
-                                                                      <Image url="@images/fragile_flowers_46_by_suspicioussmoothie_dkkau6h-pre.jpg" />
-                                                                  </image>
-                                                              </ImageView>
-            
-                                                          </children>
-                                                   <HBox.margin>
-                                                      <Insets bottom="60.0" top="60.0" />
-                                                   </HBox.margin>
-                                                      </HBox>
-      
-                                                  </children>
-                                             <VBox.margin>
-                                                <Insets />
-                                             </VBox.margin>
-                                              </HBox>
-      
-                                          </children>
+
                                       </VBox>
       
                                   </content>

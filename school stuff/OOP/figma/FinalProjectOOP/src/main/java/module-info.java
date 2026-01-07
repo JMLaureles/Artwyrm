@@ -10,7 +10,8 @@ module com.example.finalprojectoop {
     requires javafx.graphics;
     requires java.sql;          // 🔴 THIS LINE FIXES IT
     requires mysql.connector.j;
-    requires jbcrypt; // 🔴 REQUIRED for MySQL Connector 9+
+    requires jbcrypt;
+     // 🔴 REQUIRED for MySQL Connector 9+
 
 
     opens com.example.finalprojectoop to javafx.fxml;
@@ -21,4 +22,5 @@ module com.example.finalprojectoop {
     opens com.example.finalprojectoop.model to javafx.fxml;
     exports com.example.finalprojectoop.controller;
     opens com.example.finalprojectoop.controller to javafx.fxml;
+
 }

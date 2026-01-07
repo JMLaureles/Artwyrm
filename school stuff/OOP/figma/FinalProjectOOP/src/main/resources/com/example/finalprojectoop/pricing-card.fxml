@@ -1,50 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<HBox fx:id="pricingBlock"
-      alignment="CENTER"
-      spacing="30"
-      maxWidth="900"
-      minWidth="400"
-      style="-fx-border-color: #0C99F4; -fx-border-radius: 40; -fx-background-radius: 40;"
-      xmlns="http://javafx.com/javafx/25"
-      xmlns:fx="http://javafx.com/fxml/1">
+<HBox fx:id="pricingBlock" alignment="CENTER" maxWidth="900" minWidth="400" spacing="30" style="-fx-border-color: #0C99F4; -fx-border-radius: 40; -fx-background-radius: 40;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.PricingCardController">
 
     <padding>
-        <Insets top="40" bottom="40" left="40" right="40"/>
+        <Insets bottom="40" left="40" right="40" top="40" />
     </padding>
 
     <children>
+      <StackPane prefHeight="150.0" prefWidth="200.0">
+         <children>
+            <HBox fx:id="onCreate" prefHeight="100.0" prefWidth="200.0">
+               <children>
 
-        <!-- LEFT SECTION -->
-        <VBox alignment="CENTER_LEFT" spacing="20">
-            <children>
-                <Label fx:id="labelPrice" text="99" textFill="WHITE">
-                    <font><Font name="System Bold" size="48"/></font>
-                </Label>
-
-                <Label fx:id="labelTitle" text="Premium Package" textFill="WHITE">
-                    <font><Font name="System Bold" size="32"/></font>
-                </Label>
-
-                <Text fx:id="labelDescription"
-                      fill="WHITE"
-                      wrappingWidth="350"
-                      text="Description..."/>
-            </children>
-        </VBox>
-
-        <!-- IMAGE -->
-        <ImageView fx:id="imagePreview"
-                   fitWidth="250"
-                   preserveRatio="true"/>
+                    <!-- LEFT SECTION -->
+                    <VBox alignment="CENTER_LEFT">
+                        <children>
+                            <Label fx:id="labelPrice" text="99" textFill="WHITE">
+                                <font>
+                              <Font name="System Bold" size="31.0" />
+                           </font>
+                            </Label>
+            
+                            <Label fx:id="labelTitle" text="Premium Package" textFill="WHITE">
+                                <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                            </Label>
+            
+                            <Text fx:id="labelDescription" fill="WHITE" text="Description..." wrappingWidth="350" />
+                        <Button fx:id="orderButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="85.0" style="-fx-background-color: #009DFF;" text="Order" textFill="WHITE">
+                           <VBox.margin>
+                              <Insets top="50.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        </children>
+                    </VBox>
+            
+                    <!-- IMAGE -->
+                    <ImageView fx:id="imagePreview" fitWidth="250" preserveRatio="true" />
+               </children>
+            </HBox>
+            <HBox fx:id="createNew" alignment="CENTER" prefHeight="100.0" prefWidth="200.0" visible="false">
+               <children>
+                  <ImageView fitHeight="90.0" fitWidth="90.0">
+                     <image>
+                        <Image url="@images/addcard.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+         </children>
+      </StackPane>
 
     </children>
 
