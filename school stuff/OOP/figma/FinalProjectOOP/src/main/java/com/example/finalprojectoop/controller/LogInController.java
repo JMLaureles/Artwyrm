@@ -106,7 +106,7 @@ public class LogInController {
 
     private void openHomePage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/hello-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/home_page.fxml"));
             Parent root = loader.load();
 
             Scene scene = homeButton.getScene(); // get the existing scene

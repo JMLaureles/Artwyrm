@@ -5,7 +5,7 @@ import java.util.List;
 public class User {
     // Base data
     private int userId;
-
+    private String username;
     // Aggregated parts (the other models)
     private UserProfile profile;    // headline, pfp, banner
     private String aboutText;       // from AboutDAO to be fixed
@@ -14,6 +14,9 @@ public class User {
     private List<PricingTier> pricing; // from PricingDAO
 
     // Constructor, Getters and Setters
+    public void setUsername(String username) {
+        this.username = username;
+    }
     public void setUserId(int userId) {
         this.userId = userId;
     }
@@ -33,6 +36,13 @@ public class User {
         this.pricing = pricing;
     }
 
-
-
+    public int getUserId() {
+        return userId;
+    }
+    public UserProfile getProfile() {
+        return profile;
+    }
+    public String getUsername() {
+        return username;
+    }
 }

@@ -12,13 +12,13 @@ public class Application extends javafx.application.Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("hello-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("home_page.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
 
         stage.setScene(scene);
-        stage.setMaximized(true);
-        stage.initStyle(StageStyle.TRANSPARENT);
-        scene.setFill(Color.TRANSPARENT);
+        //stage.setMaximized(true);
+        //stage.initStyle(StageStyle.TRANSPARENT);
+        //scene.setFill(Color.TRANSPARENT);
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.setMinWidth(720);
         stage.setMaxWidth(1920);

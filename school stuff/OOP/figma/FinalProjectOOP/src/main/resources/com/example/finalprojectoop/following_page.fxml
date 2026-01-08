@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #111318;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.FollowingPageController">
+    <AnchorPane style="-fx-background-color: #111318;">
+        <children>
+            <ImageView fx:id="logo" fitHeight="47.0" fitWidth="80.0" layoutX="76.0" layoutY="4.0" AnchorPane.leftAnchor="20.0">
+                <image>
+                    <Image url="@images/artwyrm_logo4.png" />
+                </image>
+            </ImageView>
+            <HBox alignment="CENTER" layoutX="158.0" layoutY="4.0" prefHeight="45.0" prefWidth="450.0" spacing="10.0">
+                <children>
+                    <TextField fx:id="searchField" maxWidth="-Infinity" prefHeight="45.0" prefWidth="331.0" promptText="Pixel Art, 3D assests, Sprites" style="-fx-background-color: #111318; -fx-background-radius: 20; -fx-text-fill: #ffffff;">
+                        <font>
+                            <Font name="System Italic" size="14.0" />
+                        </font>
+                    </TextField>
+                    <Button fx:id="searchButton" contentDisplay="BOTTOM" mnemonicParsing="false" prefHeight="45.0" prefWidth="51.0" style="-fx-background-color: #111318; -fx-background-radius: 20;" text="🔍" textAlignment="RIGHT" textFill="WHITE">
+                        <font>
+                            <Font size="21.0" />
+                        </font>
+                    </Button>
+                </children>
+                <VBox.margin>
+                    <Insets top="100.0" />
+                </VBox.margin>
+            </HBox>
+            <StackPane layoutX="922.0" layoutY="2.0" prefHeight="51.0" prefWidth="200.0" AnchorPane.rightAnchor="20.0">
+                <children>
+                    <ButtonBar fx:id="viewLogout" visible="false">
+                        <buttons>
+                            <Button fx:id="signupButton" mnemonicParsing="false" text="Sign up" textAlignment="RIGHT" textFill="WHITE" />
+                            <Button fx:id="loginButton" mnemonicParsing="false" text="Login" textAlignment="RIGHT" textFill="WHITE" />
+                        </buttons>
+                    </ButtonBar>
+                    <HBox fx:id="viewOwner" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="20.0" visible="false">
+                        <children>
+                            <ImageView fx:id="addGallery" fitHeight="32.0" fitWidth="32.0">
+                                <image>
+                                    <Image url="@images/Add%20New.png" />
+                                </image>
+                            </ImageView>
+                            <Button mnemonicParsing="false" text="Log out" />
+                        </children>
+                    </HBox>
+                    <HBox fx:id="viewViewer" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="20.0" visible="true">
+                        <children>
+                            <Button mnemonicParsing="false" text="Log out" />
+                        </children>
+                    </HBox>
+                </children>
+            </StackPane>
+        </children>
+    </AnchorPane>
+   <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0">
+      <children>
+         <Label text="Users you follow" textFill="WHITE">
+            <font>
+               <Font name="System Bold" size="19.0" />
+            </font></Label>
+         <VBox fx:id="followingUsersContainer" alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0" VBox.vgrow="SOMETIMES">
+            <VBox.margin>
+               <Insets top="20.0" />
+            </VBox.margin></VBox>
+      </children>
+   </VBox>
+</VBox>

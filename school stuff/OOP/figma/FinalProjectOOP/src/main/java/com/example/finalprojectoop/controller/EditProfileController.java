@@ -17,7 +17,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 
 
-public class EditProfileController extends UserPageController {
+public class EditProfileController {
     @FXML ImageView pfpPreview;
     @FXML ImageView bannerPreview;
     @FXML TextField headlineField;

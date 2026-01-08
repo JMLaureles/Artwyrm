@@ -11,7 +11,10 @@ module com.example.finalprojectoop {
     requires java.sql;          // 🔴 THIS LINE FIXES IT
     requires mysql.connector.j;
     requires jbcrypt;
-     // 🔴 REQUIRED for MySQL Connector 9+
+    requires javafx.base;
+    //requires com.example.finalprojectoop;
+    //requires com.example.finalprojectoop;
+    //requires com.example.finalprojectoop;// 🔴 REQUIRED for MySQL Connector 9+
 
 
     opens com.example.finalprojectoop to javafx.fxml;

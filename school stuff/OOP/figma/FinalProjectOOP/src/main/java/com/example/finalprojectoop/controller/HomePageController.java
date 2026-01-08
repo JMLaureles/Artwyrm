@@ -1,15 +1,15 @@
 package com.example.finalprojectoop.controller;
-import com.example.finalprojectoop.Database;
-import com.example.finalprojectoop.ExitWindow;
-import com.example.finalprojectoop.RequestUser;
-import com.example.finalprojectoop.Session;
+import com.example.finalprojectoop.*;
+import com.example.finalprojectoop.dao.UserProfileDAO;
 import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -22,6 +22,7 @@ import javafx.scene.Node;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -32,7 +33,7 @@ import java.util.Comparator;
 import java.util.List;
 
 
-public class HelloController {
+public class HomePageController {
     @FXML
     private StackPane exitStack;
     ExitWindow exitWindow = new ExitWindow();
@@ -59,6 +60,8 @@ public class HelloController {
 
     @FXML private ImageView profilepic;
 
+    @FXML private TextField searchField;
+    @FXML private Button followingButton;
     //menu
     private boolean isPointerInsideLogo = false;
 
@@ -76,7 +79,7 @@ public class HelloController {
 
     @FXML
     public void initialize() {
-        Session.getInstance().setUser("r", "r", 23);
+        //Session.getInstance().setUser("r", "r", 23);
         if (Session.getInstance().getUsername() != null){
             onLogIn();
         }
@@ -91,6 +94,10 @@ public class HelloController {
         searchButton.setOnMouseEntered(e -> searchButton.setStyle("-fx-text-fill: #009DFF; -fx-background-color: #111318; -fx-background-radius: 20"));
         searchButton.setOnMouseExited(e -> searchButton.setStyle("-fx-text-fill: white; -fx-background-color: #111318; -fx-background-radius: 20"));
 
+        searchButton.setOnAction(e -> {
+            if (!searchField.getText().isEmpty()) {
+                SearchQuery.getInstance().setSearchQuery(searchField.getText());
+                openSearchResult();}});
         rect.setManaged(false); // IMPORTANT: rectangle no longer affects layout
 
         exitStack.widthProperty().addListener((obs, oldV, newV) ->
@@ -128,8 +135,36 @@ public class HelloController {
             RequestUser.getInstance().setUsername(Session.getInstance().getUsername());
             RequestUser.getInstance().setUserId(Session.getInstance().getId());
             openUserPage();});
+        profilepic.setOnMouseEntered(e -> profilepic.setCursor(javafx.scene.Cursor.HAND));
+        profilepic.setOnMouseExited(e -> profilepic.setCursor(Cursor.DEFAULT));
+        profilepic.setOnMouseClicked(e -> {
+            RequestUser.getInstance().setUsername(Session.getInstance().getUsername());
+            RequestUser.getInstance().setUserId(Session.getInstance().getId());
+            openUserPage();});
+        followingButton.setOnAction(e ->  openFollowingPage());
         // Make sure the stack pane can receive key events
         exitWindow.exitWindow(exitStack);
+    }
+    private void openSearchResult(){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/search_results.fxml"));
+            VBox searchRoot = loader.load();
+
+            Stage stage = (Stage) searchButton.getScene().getWindow();
+
+            // IMPORTANT: Keep the current stage size
+            Scene scene = new Scene(searchRoot, stage.getWidth(), stage.getHeight());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
+            stage.setScene(scene);
+
+            // Reapply maximize layout
+            stage.setMaximized(true);
+
+            stage.show();
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
     private void openSignupPage() {
         try {
@@ -152,6 +187,28 @@ public class HelloController {
             ex.printStackTrace();
         }
     }
+    private void openFollowingPage() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/following_page.fxml"));
+            VBox signupRoot = loader.load();
+
+            Stage stage = (Stage) signupButton.getScene().getWindow();
+
+            // IMPORTANT: Keep the current stage size
+            Scene scene = new Scene(signupRoot, stage.getWidth(), stage.getHeight());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
+            stage.setScene(scene);
+
+            // Reapply maximize layout
+            stage.setMaximized(true);
+
+            stage.show();
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
     private void openLoginPage() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/login_page.fxml"));
@@ -366,37 +423,19 @@ public class HelloController {
         userMenu.setVisible(false);
     }
     private void setPfp() {
-
         int userId = Session.getInstance().getId();
 
-        String sql = """
-    SELECT p.profile_pic
-    FROM users u 
-    JOIN user_profile p ON u.id = p.user_id 
-    WHERE u.id = ?
-""";
+        // 1. Create instance of DAO
+        UserProfileDAO profileDAO = new UserProfileDAO();
 
-        try (Connection conn = Database.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        // 2. Fetch data from DAO
+        byte[] imageBytes = profileDAO.getProfilePic(userId);
 
-            stmt.setInt(1, userId);
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-
-                InputStream profileStream = rs.getBinaryStream("profile_pic");
-                if (profileStream != null) {
-                    profilepic.setImage(new Image(profileStream));
-                }
-                else{
-                    profilepic.setImage(
-                            new Image("/images/default_profile.png")
-                    );
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
+        // 3. Handle UI Logic (Default vs DB image)
+        if (imageBytes != null) {
+            profilepic.setImage(new Image(new ByteArrayInputStream(imageBytes)));
+        } else {
+            profilepic.setImage(new Image(getClass().getResourceAsStream("/images/default_profile.png")));
         }
     }
 

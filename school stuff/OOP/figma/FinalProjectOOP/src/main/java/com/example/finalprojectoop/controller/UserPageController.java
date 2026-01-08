@@ -1,6 +1,7 @@
 package com.example.finalprojectoop.controller;
 
 import com.example.finalprojectoop.*;
+import com.example.finalprojectoop.dao.FollowingDAO;
 import com.example.finalprojectoop.dao.GalleryDAO;
 import com.example.finalprojectoop.dao.PricingDAO;
 import com.example.finalprojectoop.model.PricingTier;
@@ -75,6 +76,9 @@ public class UserPageController {
 
     @FXML private TabPane tabPane;
 
+    @FXML private TextField searchField;
+    @FXML private Button searchButton;
+
     private PopupManager popupManager;
 
     private ImageView glowImage;
@@ -82,6 +86,7 @@ public class UserPageController {
     private final List<ImageView> slideshowImages = new ArrayList<>();
     private int currentSlide = 0;
 
+    private boolean setGalleryHeight = true;
     @FXML
     private VBox pricingLayout; // Add this in your Pricing tab to contain cards
 
@@ -92,6 +97,7 @@ public class UserPageController {
         if (Session.getInstance().getUsername() != null) {
             if (Session.getInstance().getUsername().equals(RequestUser.getInstance().getUsername())) {
                 onLoginOwner();
+
             }
             else {
                 onLoginVisitor();
@@ -105,20 +111,22 @@ public class UserPageController {
         imageGlow();
 
 
-        /*// 1. Get the VBox inside the first tab
-        Node galleryContent = tabPane.getTabs().get(0).getContent();
+        if (setGalleryHeight) {// 1. Get the VBox inside the first tab
+            Node galleryContent = tabPane.getTabs().get(0).getContent();
 
-        if (galleryContent instanceof Region) {
-            Region contentRegion = (Region) galleryContent;
+            if (galleryContent instanceof Region) {
+                Region contentRegion = (Region) galleryContent;
 
-            // Use a binding instead of a listener.
-            // This tells the TabPane: "Always be exactly as tall as your internal VBox + 50px"
-            tabPane.prefHeightProperty().bind(contentRegion.heightProperty().add(50));
+                // Use a binding instead of a listener.
+                // This tells the TabPane: "Always be exactly as tall as your internal VBox + 50px"
+                tabPane.prefHeightProperty().bind(contentRegion.heightProperty().add(50));
 
-            // Crucial: Tell the TabPane not to try and grow beyond its preferred height
-            tabPane.setMaxHeight(Region.USE_PREF_SIZE);
-            tabPane.setMinHeight(Region.USE_PREF_SIZE);
-        }*/
+                // Crucial: Tell the TabPane not to try and grow beyond its preferred height
+                tabPane.setMaxHeight(Region.USE_PREF_SIZE);
+                tabPane.setMinHeight(Region.USE_PREF_SIZE);
+            }
+            setGalleryHeight = false;
+        }
 
         ScrollPane sp = (ScrollPane) exitStack.getChildren().get(0);
         sp.setVvalue(0); // Start at top
@@ -134,18 +142,18 @@ public class UserPageController {
         addGallery.setCursor(javafx.scene.Cursor.HAND);
 
         popupManager = new PopupManager(popupHost, overlay);
-        profilepic.setOnMouseClicked(e -> popupManager.show("edit_profile.fxml"));
+
         logo.setOnMouseEntered(e -> logo.setCursor(javafx.scene.Cursor.HAND));
         logo.setOnMouseExited(e -> logo.setCursor(javafx.scene.Cursor.DEFAULT));
         logo.setOnMouseClicked(e -> openHomePage());
 
-        // Make banner scale with parent width and preserve ratio
+        searchButton.setOnAction(e -> {
+            if (!searchField.getText().isEmpty()) {
+                SearchQuery.getInstance().setSearchQuery(searchField.getText());
+                openSearchResult();}});
+
         //banner.setPreserveRatio(true);
-        //banner.fitWidthProperty().bind(hboxProfile.widthProperty());
-        // Background banner scales with parent width, preserves aspect ratio
-        //banner.fitWidthProperty().bind(parent.widthProperty());
-        banner.setPreserveRatio(true);
-        //stackProfile.prefWidthProperty().bind(parent.widthProperty());
+
 
         mainShowcase.setPreserveRatio(true);
 
@@ -196,27 +204,18 @@ public class UserPageController {
         // 2. Load existing cards from DB (Placeholder for now)
         loadCardsFromDB();
 
-
     }
     private void loadCardsFromDB() {
         int userId = RequestUser.getInstance().getUserId();
-
-        // Fetch tiers from DAO
         List<PricingTier> tiers = PricingDAO.getPricingByUserId(userId);
 
         for (PricingTier tier : tiers) {
-            Image cardImg = null;
+            Image cardImg = (tier.getImage() != null) ?
+                    new Image(new ByteArrayInputStream(tier.getImage())) :
+                    new Image(getClass().getResourceAsStream("/images/default_pricing.png"));
 
-            // Convert byte[] from model to JavaFX Image
-            if (tier.getImage() != null && tier.getImage().length > 0) {
-                cardImg = new Image(new ByteArrayInputStream(tier.getImage()));
-            } else {
-                // Default image if no binary data exists
-                cardImg = new Image(getClass().getResourceAsStream("/images/default_pricing.png"));
-            }
-
-            // Call your UI helper method
-            addPricingCardUI(tier.getPrice(), tier.getTitle(), tier.getDescription(), cardImg);
+            // Pass the ID and a refresh callback
+            addPricingCardUI(tier.getId(), tier.getPrice(), tier.getTitle(), tier.getDescription(), cardImg);
         }
     }
 
@@ -236,18 +235,17 @@ public class UserPageController {
             e.printStackTrace();
         }
     }
-    public void addPricingCardUI(double price, String title, String desc, Image img) {
+    public void addPricingCardUI(int id, double price, String title, String desc, Image img) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/pricing-card.fxml"));
             HBox card = loader.load();
 
             PricingCardController controller = loader.getController();
-            controller.setDataMode(price, title, desc, img);
+            // Pass 'this::setupPricingTab' as the refresh method
+            controller.setDataMode(id, price, title, desc, img, this::setupPricingTab);
 
-            // Add at index size - 1 so the "Create New" card stays at the very bottom
             int index = Math.max(0, pricingLayout.getChildren().size() - 1);
             pricingLayout.getChildren().add(index, card);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -311,21 +309,25 @@ public class UserPageController {
         viewViewer.setVisible(true);
         viewOwner.setVisible(false);
         setupPricingTab();
+        followButton.setVisible(true);
     }
     private void onLogout() {
         viewLogout.setVisible(true);
         viewViewer.setVisible(false);
         viewOwner.setVisible(false);
         setupPricingTab();
+        followButton.setVisible(false);
     }
     private void onLoginOwner() {
         viewLogout.setVisible(false);
         viewViewer.setVisible(false);
         viewOwner.setVisible(true);
+        followButton.setVisible(false);
 
         // 3. ALWAYS add the "Create New" card at the end
         setupPricingTab();
         addCreateNewCard();
+        profilepic.setOnMouseClicked(e -> popupManager.show("edit_profile.fxml"));
     }
     private void setupUser() {
 
@@ -370,11 +372,56 @@ public class UserPageController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        // Inside your initialize or loadProfile method
+        int targetUserId = RequestUser.getInstance().getUserId();
+        //followerLabel.setText(count + " Followers");
+        int myId = Session.getInstance().getId();
+
+// Toggle Button Logic
+        if (FollowingDAO.isFollowing(myId, targetUserId)) {
+            followButton.setText("Unfollow");
+        } else {
+            followButton.setText("Follow");
+        }
+        followButton.setOnAction(e -> {
+
+            if (FollowingDAO.isFollowing(myId, targetUserId)) {
+                FollowingDAO.unfollow(myId, targetUserId);
+                followButton.setText("Follow");
+            } else {
+                FollowingDAO.follow(myId, targetUserId);
+                followButton.setText("Unfollow");
+            }
+            // Refresh count label
+            //followerLabel.setText(FollowerDAO.getFollowerCount(targetUserId) + " Followers");
+        });
+    }
+
+    private void openSearchResult(){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/search_results.fxml"));
+            VBox searchRoot = loader.load();
+
+            Stage stage = (Stage) searchButton.getScene().getWindow();
+
+            // IMPORTANT: Keep the current stage size
+            Scene scene = new Scene(searchRoot, stage.getWidth(), stage.getHeight());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
+            stage.setScene(scene);
+
+            // Reapply maximize layout
+            stage.setMaximized(true);
+
+            stage.show();
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
 
     private void openHomePage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/hello-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/home_page.fxml"));
             Parent root = loader.load();
 
             Scene scene = logo.getScene(); // get the existing scene
@@ -411,9 +458,7 @@ public class UserPageController {
             banner.setLayoutY((containerHeight - banner.getFitHeight()) / 2);
         }
     }
-    private void follow (){
-        followButton.setText("Following");
-    }
+
 
     @FXML
     private void uploadImageGallery() {

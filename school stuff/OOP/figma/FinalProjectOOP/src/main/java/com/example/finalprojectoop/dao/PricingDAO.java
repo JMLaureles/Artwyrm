@@ -10,7 +10,7 @@ import java.util.List;
 public class PricingDAO {
     public static List<PricingTier> getPricingByUserId(int userId) {
         List<PricingTier> tiers = new ArrayList<>();
-        String sql = "SELECT title, description, price, image FROM user_pricing WHERE user_id = ?";
+        String sql = "SELECT id, title, description, price, image FROM user_pricing WHERE user_id = ?";
 
         try (Connection conn = Database.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -26,7 +26,7 @@ public class PricingDAO {
                 tier.setPrice(rs.getDouble("price"));
 
                 tier.setImage(rs.getBytes("image"));
-
+                tier.setId(rs.getInt("id"));
                 tiers.add(tier);
             }
         } catch (SQLException e) {

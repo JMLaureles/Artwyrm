@@ -1,10 +1,13 @@
 package com.example.finalprojectoop.dao;
 
 import com.example.finalprojectoop.Database;
+import com.example.finalprojectoop.model.User;
 import com.example.finalprojectoop.model.UserProfile;
 
 import java.io.InputStream;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserProfileDAO {
 
@@ -71,6 +74,24 @@ public class UserProfileDAO {
 
                     return profile;
                 }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public byte[] getProfilePic(int userId) {
+        String sql = "SELECT profile_pic FROM user_profile WHERE user_id = ?";
+
+        try (Connection conn = Database.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getBytes("profile_pic");
             }
         } catch (SQLException e) {
             e.printStackTrace();

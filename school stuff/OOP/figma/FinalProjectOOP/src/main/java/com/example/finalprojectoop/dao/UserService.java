@@ -1,4 +1,4 @@
-package com.example.finalprojectoop.dao;
+/*package com.example.finalprojectoop.dao;
 
 import com.example.finalprojectoop.model.User;
 
@@ -20,4 +20,4 @@ public class UserService {
 
         return fullUser;
     }
-}
+}*/

@@ -5,6 +5,7 @@ public class PricingTier {
     private String description;
     private double price;
     private byte[] image;
+    private int id;
 
     public String getTitle() {
         return title;
@@ -29,5 +30,11 @@ public class PricingTier {
     }
     public void setImage(byte[] image) {
         this.image = image;
+    }
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
     }
 }

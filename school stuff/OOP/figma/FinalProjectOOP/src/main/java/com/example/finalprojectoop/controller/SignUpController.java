@@ -53,14 +53,14 @@ public class SignUpController {
     }
     private void openHomePage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("hello-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/finalprojectoop/home_page.fxml"));
             VBox signupRoot = loader.load();
 
             Stage stage = (Stage) homeButton.getScene().getWindow();
 
             // IMPORTANT: Keep the current stage size
             Scene scene = new Scene(signupRoot, stage.getWidth(), stage.getHeight());
-            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getResource("/com/example/finalprojectoop/style.css").toExternalForm());
             stage.setScene(scene);
 
             // Reapply maximize layout
