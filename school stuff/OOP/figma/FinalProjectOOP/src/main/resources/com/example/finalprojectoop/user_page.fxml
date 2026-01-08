@@ -168,6 +168,7 @@
                               <Tab text="About">
                                   <content>
                                       <VBox spacing="50.0">
+                                          <Button fx:id="editAbout" cancelButton="true" mnemonicParsing="false" text="✎ Edit" textFill="WHITE" />
                                           <Label fx:id="aboutUserLabel" text="About User" textFill="WHITE">
                                              <font>
                                                 <Font name="System Bold" size="24.0" />
@@ -183,7 +184,7 @@
                                               <VBox.margin>
                                                   <Insets />
                                               </VBox.margin></Label>
-                                          <Text fill="WHITE" text="erhsthsetrhrt" wrappingWidth="667.822265625" />
+                                          <Text fx:id="userDescription" fill="WHITE" text="erhsthsetrhrt" wrappingWidth="667.822265625" />
                                           <padding>
                                              <Insets bottom="100.0" left="100.0" right="100.0" top="100.0" />
                                           </padding>

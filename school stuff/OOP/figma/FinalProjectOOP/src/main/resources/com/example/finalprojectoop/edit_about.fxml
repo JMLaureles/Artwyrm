@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefWidth="450.0" spacing="20.0" style="-fx-background-color: #111318; -fx-border-color: #0C99F4; -fx-border-width: 2; -fx-padding: 30;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.finalprojectoop.controller.EditAboutController">
+
+    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit About Info">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Text>
+
+    <VBox spacing="8.0">
+        <Label text="Location" textFill="WHITE">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="locationField" promptText="e.g. Tokyo, Japan" style="-fx-background-color: #1a1d24; -fx-text-fill: white; -fx-border-color: #333; -fx-padding: 8;" />
+    </VBox>
+
+    <VBox spacing="8.0">
+        <Label text="Description" textFill="WHITE">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextArea fx:id="descriptionArea" prefHeight="150.0" promptText="Tell the world about yourself..." style="-fx-control-inner-background: #1a1d24; -fx-text-fill: white; -fx-border-color: #333;" wrapText="true" />
+    </VBox>
+
+    <HBox alignment="CENTER_RIGHT" spacing="15.0">
+        <Button onAction="#handleCancel" prefWidth="100.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-border-color: #555; -fx-cursor: hand;" text="Cancel" />
+
+        <Button onAction="#handleSave" prefWidth="100.0" style="-fx-background-color: #0C99F4; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="Save Changes" />
+    </HBox>
+
+</VBox>

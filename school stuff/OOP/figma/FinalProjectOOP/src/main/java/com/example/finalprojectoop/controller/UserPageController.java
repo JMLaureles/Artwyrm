@@ -1,6 +1,7 @@
 package com.example.finalprojectoop.controller;
 
 import com.example.finalprojectoop.*;
+import com.example.finalprojectoop.dao.AboutDAO;
 import com.example.finalprojectoop.dao.FollowingDAO;
 import com.example.finalprojectoop.dao.GalleryDAO;
 import com.example.finalprojectoop.dao.PricingDAO;
@@ -78,6 +79,11 @@ public class UserPageController {
 
     @FXML private TextField searchField;
     @FXML private Button searchButton;
+
+    @FXML private Button editAbout;
+    @FXML private Label aboutUserLabel;
+    @FXML private Label locationLabel;
+    @FXML private Text userDescription;
 
     private PopupManager popupManager;
 
@@ -160,9 +166,6 @@ public class UserPageController {
         // Bind ImageView size to container size (responsive)
         mainShowcase.fitWidthProperty().bind(mainShowcaseContainer.widthProperty());
         mainShowcase.fitHeightProperty().bind(mainShowcaseContainer.heightProperty());
-
-
-
 
 
         //double doubleParentWidth = parent.getWidth();
@@ -310,6 +313,7 @@ public class UserPageController {
         viewOwner.setVisible(false);
         setupPricingTab();
         followButton.setVisible(true);
+        editAbout.setVisible(false);
     }
     private void onLogout() {
         viewLogout.setVisible(true);
@@ -317,17 +321,20 @@ public class UserPageController {
         viewOwner.setVisible(false);
         setupPricingTab();
         followButton.setVisible(false);
+        editAbout.setVisible(false);
     }
     private void onLoginOwner() {
         viewLogout.setVisible(false);
         viewViewer.setVisible(false);
         viewOwner.setVisible(true);
         followButton.setVisible(false);
+        editAbout.setVisible(true);
 
         // 3. ALWAYS add the "Create New" card at the end
         setupPricingTab();
         addCreateNewCard();
         profilepic.setOnMouseClicked(e -> popupManager.show("edit_profile.fxml"));
+        editAbout.setOnAction(e -> popupManager.show("edit_about.fxml"));
     }
     private void setupUser() {
 
@@ -378,6 +385,9 @@ public class UserPageController {
         int myId = Session.getInstance().getId();
 
 // Toggle Button Logic
+        aboutUserLabel.setText("About " + RequestUser.getInstance().getUsername());
+        locationLabel.setText(AboutDAO.getLocation(RequestUser.getInstance().getUserId()));
+        userDescription.setText(AboutDAO.getDescription(RequestUser.getInstance().getUserId()));
         if (FollowingDAO.isFollowing(myId, targetUserId)) {
             followButton.setText("Unfollow");
         } else {

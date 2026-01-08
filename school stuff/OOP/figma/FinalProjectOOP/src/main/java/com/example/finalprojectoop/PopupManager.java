@@ -1,5 +1,6 @@
 package com.example.finalprojectoop;
 
+import com.example.finalprojectoop.controller.EditAboutController;
 import com.example.finalprojectoop.controller.EditPricingController;
 import com.example.finalprojectoop.controller.EditProfileController;
 import javafx.fxml.FXMLLoader;
@@ -28,6 +29,9 @@ public class PopupManager {
             }
             else if (controller instanceof EditPricingController pricingController) {
                 pricingController.setPopupManager(this);
+            }
+            else if (controller instanceof EditAboutController aboutController) {
+                aboutController.setPopupManager(this);
             }
 
             popupHost.getChildren().setAll(popup);
